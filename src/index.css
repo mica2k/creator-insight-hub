@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,35 +6,35 @@
 
 @layer base {
   :root {
-    --background: 0 0% 12%;
-    --foreground: 0 0% 100%;
+    --background: 215 28% 10%;
+    --foreground: 210 20% 95%;
 
-    --card: 0 0% 18%;
-    --card-foreground: 0 0% 100%;
+    --card: 215 25% 14%;
+    --card-foreground: 210 20% 95%;
 
-    --popover: 0 0% 20%;
-    --popover-foreground: 0 0% 100%;
+    --popover: 215 25% 16%;
+    --popover-foreground: 210 20% 95%;
 
-    --primary: 47 89% 51%;
-    --primary-foreground: 0 0% 10%;
+    --primary: 207 90% 54%;
+    --primary-foreground: 210 40% 98%;
 
-    --secondary: 0 0% 20%;
-    --secondary-foreground: 0 0% 100%;
+    --secondary: 215 25% 18%;
+    --secondary-foreground: 210 20% 95%;
 
-    --muted: 0 0% 25%;
-    --muted-foreground: 0 0% 63%;
+    --muted: 215 20% 22%;
+    --muted-foreground: 215 15% 55%;
 
-    --accent: 0 0% 20%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 215 25% 18%;
+    --accent-foreground: 210 20% 95%;
 
-    --destructive: 348 100% 55%;
-    --destructive-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
 
-    --border: 0 0% 23%;
-    --input: 0 0% 23%;
-    --ring: 47 89% 51%;
+    --border: 215 20% 20%;
+    --input: 215 20% 20%;
+    --ring: 207 90% 54%;
 
-    --radius: 0.25rem;
+    --radius: 0.5rem;
 
     /* Platform colors */
     --instagram: 340 82% 54%;
@@ -42,23 +42,23 @@
     --facebook: 214 89% 52%;
 
     /* Status colors */
-    --success: 145 100% 39%;
-    --warning: 40 100% 50%;
-    --decline: 348 100% 55%;
+    --success: 152 69% 46%;
+    --warning: 38 92% 50%;
+    --decline: 0 84% 60%;
 
     /* Sidebar */
-    --sidebar-background: 0 0% 15%;
-    --sidebar-foreground: 0 0% 63%;
-    --sidebar-primary: 47 89% 51%;
-    --sidebar-primary-foreground: 0 0% 10%;
-    --sidebar-accent: 0 0% 20%;
-    --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 0 0% 23%;
-    --sidebar-ring: 47 89% 51%;
+    --sidebar-background: 215 30% 8%;
+    --sidebar-foreground: 215 15% 55%;
+    --sidebar-primary: 207 90% 54%;
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: 215 25% 14%;
+    --sidebar-accent-foreground: 210 20% 95%;
+    --sidebar-border: 215 20% 16%;
+    --sidebar-ring: 207 90% 54%;
 
     /* Panel */
-    --panel: 0 0% 18%;
-    --panel-secondary: 0 0% 20%;
+    --panel: 215 25% 14%;
+    --panel-secondary: 215 25% 18%;
   }
 }
 
@@ -69,14 +69,14 @@
 
   body {
     @apply bg-background text-foreground;
-    font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
   }
 }
 
-/* Power BI card styles */
+/* Card styles */
 @layer components {
   .pbi-card {
-    @apply bg-card rounded border border-border shadow-lg;
+    @apply bg-card rounded-lg border border-border shadow-lg;
   }
 
   .pbi-card-header {
