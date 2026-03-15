@@ -1,26 +1,37 @@
-import { Home, User, BarChart3, Settings, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Home, User, BarChart3, Calendar, Settings, ChevronLeft, ChevronRight, LogOut } from 'lucide-react';
 import { NavLink } from '@/components/NavLink';
 import { useState } from 'react';
+import { useAuth } from '@/hooks/useAuth';
 
 const navItems = [
-  { title: 'Agency Overview', url: '/', icon: Home },
-  { title: 'Creator Profile', url: '/creator/1', icon: User },
-  { title: 'Platform Comparison', url: '/comparison', icon: BarChart3 },
-  { title: 'Settings', url: '/settings', icon: Settings },
+  { title: 'Dashboard', url: '/', icon: Home },
+  { title: 'Créateur', url: '/creator/1', icon: User },
+  { title: 'Comparaison', url: '/comparison', icon: BarChart3 },
+  { title: 'Calendrier', url: '/calendar', icon: Calendar },
+  { title: 'Paramètres', url: '/settings', icon: Settings },
 ];
 
 export function DashboardSidebar() {
   const [collapsed, setCollapsed] = useState(false);
+  const { signOut } = useAuth();
 
   return (
     <aside
       className={`${collapsed ? 'w-14' : 'w-56'} transition-all duration-200 bg-sidebar border-r border-sidebar-border flex flex-col shrink-0`}
     >
-      <div className={`h-12 flex items-center border-b border-sidebar-border ${collapsed ? 'justify-center' : 'px-4'}`}>
+      <div className={`h-14 flex items-center border-b border-sidebar-border ${collapsed ? 'justify-center' : 'px-4'}`}>
         {!collapsed && (
-          <span className="text-sm font-semibold text-primary tracking-wide">
-            STUDIO<span className="text-foreground">BI</span>
-          </span>
+          <div className="flex items-center gap-2">
+            <div className="w-7 h-7 rounded-full bg-primary flex items-center justify-center">
+              <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 text-primary-foreground" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+              </svg>
+            </div>
+            <span className="text-sm font-bold text-foreground tracking-tight">
+              Stream<span className="text-primary">Box</span>
+            </span>
+          </div>
         )}
         <button
           onClick={() => setCollapsed(!collapsed)}
@@ -45,12 +56,15 @@ export function DashboardSidebar() {
         ))}
       </nav>
 
-      {!collapsed && (
-        <div className="p-3 border-t border-sidebar-border">
-          <div className="text-[10px] text-muted-foreground uppercase tracking-wider">Last sync</div>
-          <div className="text-xs text-sidebar-foreground">Mar 9, 2026 — 14:32</div>
-        </div>
-      )}
+      <div className="border-t border-sidebar-border p-2">
+        <button
+          onClick={signOut}
+          className={`flex items-center gap-3 w-full px-3 py-2 text-sm text-sidebar-foreground hover:bg-sidebar-accent hover:text-destructive rounded transition-colors ${collapsed ? 'justify-center px-0' : ''}`}
+        >
+          <LogOut size={16} />
+          {!collapsed && <span>Déconnexion</span>}
+        </button>
+      </div>
     </aside>
   );
 }
