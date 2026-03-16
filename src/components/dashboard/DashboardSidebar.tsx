@@ -1,4 +1,4 @@
-import { Home, User, BarChart3, Calendar, Settings, ChevronLeft, ChevronRight, LogOut } from 'lucide-react';
+import { Home, User, BarChart3, Calendar, Settings, ChevronLeft, ChevronRight, LogOut, Sparkles } from 'lucide-react';
 import { NavLink } from '@/components/NavLink';
 import { useState } from 'react';
 import { useAuth } from '@/hooks/useAuth';
