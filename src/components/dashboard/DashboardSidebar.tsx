@@ -8,6 +8,7 @@ const navItems = [
   { title: 'Créateur', url: '/creator/1', icon: User },
   { title: 'Comparaison', url: '/comparison', icon: BarChart3 },
   { title: 'Calendrier', url: '/calendar', icon: Calendar },
+  { title: 'Tendances', url: '/trends', icon: Sparkles },
   { title: 'Paramètres', url: '/settings', icon: Settings },
 ];
 

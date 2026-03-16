@@ -48,6 +48,7 @@ const AppRoutes = () => {
       <Route path="/creator/:id" element={<ProtectedRoute><CreatorProfile /></ProtectedRoute>} />
       <Route path="/comparison" element={<ProtectedRoute><PlatformComparison /></ProtectedRoute>} />
       <Route path="/calendar" element={<ProtectedRoute><ContentCalendar /></ProtectedRoute>} />
+      <Route path="/trends" element={<ProtectedRoute><TrendsPage /></ProtectedRoute>} />
       <Route path="/settings" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />
       <Route path="*" element={<NotFound />} />
     </Routes>
