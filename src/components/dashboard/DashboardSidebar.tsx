@@ -1,4 +1,4 @@
-import { Home, User, BarChart3, Calendar, Settings, ChevronLeft, ChevronRight, LogOut } from 'lucide-react';
+import { Home, User, BarChart3, Calendar, Settings, ChevronLeft, ChevronRight, LogOut, Sparkles } from 'lucide-react';
 import { NavLink } from '@/components/NavLink';
 import { useState } from 'react';
 import { useAuth } from '@/hooks/useAuth';
@@ -8,6 +8,7 @@ const navItems = [
   { title: 'Créateur', url: '/creator/1', icon: User },
   { title: 'Comparaison', url: '/comparison', icon: BarChart3 },
   { title: 'Calendrier', url: '/calendar', icon: Calendar },
+  { title: 'Tendances', url: '/trends', icon: Sparkles },
   { title: 'Paramètres', url: '/settings', icon: Settings },
 ];
 

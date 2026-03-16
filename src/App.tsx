@@ -8,6 +8,7 @@ import AgencyOverview from "./pages/AgencyOverview";
 import CreatorProfile from "./pages/CreatorProfile";
 import PlatformComparison from "./pages/PlatformComparison";
 import ContentCalendar from "./pages/ContentCalendar";
+import TrendsPage from "./pages/TrendsPage";
 import SettingsPage from "./pages/SettingsPage";
 import LoginPage from "./pages/LoginPage";
 import NotFound from "./pages/NotFound";
@@ -47,6 +48,7 @@ const AppRoutes = () => {
       <Route path="/creator/:id" element={<ProtectedRoute><CreatorProfile /></ProtectedRoute>} />
       <Route path="/comparison" element={<ProtectedRoute><PlatformComparison /></ProtectedRoute>} />
       <Route path="/calendar" element={<ProtectedRoute><ContentCalendar /></ProtectedRoute>} />
+      <Route path="/trends" element={<ProtectedRoute><TrendsPage /></ProtectedRoute>} />
       <Route path="/settings" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />
       <Route path="*" element={<NotFound />} />
     </Routes>
