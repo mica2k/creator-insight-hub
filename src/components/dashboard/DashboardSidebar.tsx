@@ -1,14 +1,18 @@
-import { Home, User, BarChart3, Calendar, Settings, ChevronLeft, ChevronRight, LogOut, Sparkles } from 'lucide-react';
+import { Home, User, BarChart3, Calendar, Settings, ChevronLeft, ChevronRight, LogOut, Sparkles, Inbox, Columns3, Ear, PieChart } from 'lucide-react';
 import { NavLink } from '@/components/NavLink';
 import { useState } from 'react';
 import { useAuth } from '@/hooks/useAuth';
 
 const navItems = [
   { title: 'Dashboard', url: '/', icon: Home },
+  { title: 'Streams', url: '/streams', icon: Columns3 },
+  { title: 'Calendrier', url: '/calendar', icon: Calendar },
+  { title: 'Inbox', url: '/inbox', icon: Inbox },
+  { title: 'Analytics', url: '/analytics', icon: PieChart },
+  { title: 'Listening', url: '/listening', icon: Ear },
+  { title: 'Tendances IA', url: '/trends', icon: Sparkles },
   { title: 'Créateur', url: '/creator/1', icon: User },
   { title: 'Comparaison', url: '/comparison', icon: BarChart3 },
-  { title: 'Calendrier', url: '/calendar', icon: Calendar },
-  { title: 'Tendances', url: '/trends', icon: Sparkles },
   { title: 'Paramètres', url: '/settings', icon: Settings },
 ];
 

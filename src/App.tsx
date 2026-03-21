@@ -12,6 +12,10 @@ import TrendsPage from "./pages/TrendsPage";
 import SettingsPage from "./pages/SettingsPage";
 import LoginPage from "./pages/LoginPage";
 import NotFound from "./pages/NotFound";
+import InboxPage from "./pages/InboxPage";
+import StreamsPage from "./pages/StreamsPage";
+import SocialListeningPage from "./pages/SocialListeningPage";
+import AnalyticsPage from "./pages/AnalyticsPage";
 
 const queryClient = new QueryClient();
 
