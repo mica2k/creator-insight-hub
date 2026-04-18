@@ -36,7 +36,6 @@ const campaigns = [
 ];
 
 const RoiPage = () => {
-  const [period, setPeriod] = useState<'30D' | '90D' | '12M'>('90D');
   const totalSpend = spendData.reduce((s, d) => s + d.spend, 0);
   const totalRevenue = spendData.reduce((s, d) => s + d.revenue, 0);
   const roas = (totalRevenue / totalSpend).toFixed(2);
