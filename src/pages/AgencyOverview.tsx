@@ -25,7 +25,7 @@ const AgencyOverview = () => {
     <DashboardLayout>
       <div className="space-y-4">
         {/* KPI Strip */}
-        <div className="grid grid-cols-4 gap-3">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
           <KpiCard label="Total Creators" value={activeCreators.length.toString()} icon={<Users size={20} />} />
           <KpiCard label="Total Followers" value={formatNumber(totalFollowers)} delta={3.8} deltaLabel="30D" icon={<Globe size={20} />} />
           <KpiCard label="Avg Weighted Score" value={avgScore.toFixed(2) + '%'} accent icon={<Award size={20} />} />
@@ -92,7 +92,7 @@ const AgencyOverview = () => {
         </div>
 
         {/* Charts Row */}
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
           <ChartCard title="Total Reach per Platform (Weekly)">
             <ResponsiveContainer width="100%" height={260}>
               <BarChart data={weeklyReachData}>
