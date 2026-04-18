@@ -7,15 +7,16 @@ import { useAuth } from "@/hooks/useAuth";
 import AgencyOverview from "./pages/AgencyOverview";
 import CreatorProfile from "./pages/CreatorProfile";
 import PlatformComparison from "./pages/PlatformComparison";
-import ContentCalendar from "./pages/ContentCalendar";
 import TrendsPage from "./pages/TrendsPage";
 import SettingsPage from "./pages/SettingsPage";
 import LoginPage from "./pages/LoginPage";
 import NotFound from "./pages/NotFound";
 import InboxPage from "./pages/InboxPage";
-import StreamsPage from "./pages/StreamsPage";
 import SocialListeningPage from "./pages/SocialListeningPage";
 import AnalyticsPage from "./pages/AnalyticsPage";
+import ReportingPage from "./pages/ReportingPage";
+import RoiPage from "./pages/RoiPage";
+import BenchmarkPage from "./pages/BenchmarkPage";
 
 const queryClient = new QueryClient();
 
@@ -51,11 +52,12 @@ const AppRoutes = () => {
       <Route path="/" element={<ProtectedRoute><AgencyOverview /></ProtectedRoute>} />
       <Route path="/creator/:id" element={<ProtectedRoute><CreatorProfile /></ProtectedRoute>} />
       <Route path="/comparison" element={<ProtectedRoute><PlatformComparison /></ProtectedRoute>} />
-      <Route path="/calendar" element={<ProtectedRoute><ContentCalendar /></ProtectedRoute>} />
       <Route path="/inbox" element={<ProtectedRoute><InboxPage /></ProtectedRoute>} />
-      <Route path="/streams" element={<ProtectedRoute><StreamsPage /></ProtectedRoute>} />
       <Route path="/listening" element={<ProtectedRoute><SocialListeningPage /></ProtectedRoute>} />
       <Route path="/analytics" element={<ProtectedRoute><AnalyticsPage /></ProtectedRoute>} />
+      <Route path="/roi" element={<ProtectedRoute><RoiPage /></ProtectedRoute>} />
+      <Route path="/benchmark" element={<ProtectedRoute><BenchmarkPage /></ProtectedRoute>} />
+      <Route path="/reporting" element={<ProtectedRoute><ReportingPage /></ProtectedRoute>} />
       <Route path="/trends" element={<ProtectedRoute><TrendsPage /></ProtectedRoute>} />
       <Route path="/settings" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />
       <Route path="*" element={<NotFound />} />
