@@ -1,6 +1,5 @@
-import { useState } from 'react';
-import { TrendingUp, DollarSign, Target, MousePointerClick, ShoppingCart, Plus } from 'lucide-react';
-import { LineChart, Line, BarChart, Bar, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend, Funnel, FunnelChart, LabelList } from 'recharts';
+import { TrendingUp, DollarSign, Target, ShoppingCart, Plus } from 'lucide-react';
+import { LineChart, Line, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend, Funnel, FunnelChart, LabelList } from 'recharts';
 import { DashboardLayout } from '@/components/dashboard/DashboardLayout';
 import { KpiCard } from '@/components/dashboard/KpiCard';
 import { ChartCard } from '@/components/dashboard/ChartCard';

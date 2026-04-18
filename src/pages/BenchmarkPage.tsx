@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Plus, X, Crown, TrendingUp, TrendingDown, Minus } from 'lucide-react';
-import { RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend, LineChart, Line } from 'recharts';
+import { RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend, LineChart, Line } from 'recharts';
 import { DashboardLayout } from '@/components/dashboard/DashboardLayout';
 import { ChartCard } from '@/components/dashboard/ChartCard';
 
