@@ -6,13 +6,18 @@ import { KpiCard } from '@/components/dashboard/KpiCard';
 import { ChartCard } from '@/components/dashboard/ChartCard';
 import { StatusBadge } from '@/components/dashboard/StatusBadge';
 import { creators, weeklyReachData, followerGrowthData, formatNumber, getTotalFollowers, getScoreColor } from '@/data/mockData';
+import { useUserRole, useUserClients } from '@/hooks/useUserRole';
 
 const AgencyOverview = () => {
   const navigate = useNavigate();
-  const activeCreators = creators.filter(c => !c.is_archived);
+  const { isAdmin } = useUserRole();
+  const { hasAccess, loading: clientsLoading } = useUserClients();
+  const showDemoData = isAdmin || hasAccess;
+  const visibleCreators = showDemoData ? creators : [];
+  const activeCreators = visibleCreators.filter(c => !c.is_archived);
   const totalFollowers = activeCreators.reduce((sum, c) => sum + getTotalFollowers(c), 0);
-  const avgScore = activeCreators.reduce((sum, c) => sum + c.weightedScore, 0) / activeCreators.length;
-  const bestPerformer = activeCreators.reduce((best, c) => c.weightedScore > best.weightedScore ? c : best);
+  const avgScore = activeCreators.length ? activeCreators.reduce((sum, c) => sum + c.weightedScore, 0) / activeCreators.length : 0;
+  const bestPerformer = activeCreators.length ? activeCreators.reduce((best, c) => c.weightedScore > best.weightedScore ? c : best) : null;
 
   const sorted = [...activeCreators].sort((a, b) => b.weightedScore - a.weightedScore);
 
@@ -29,8 +34,17 @@ const AgencyOverview = () => {
           <KpiCard label="Total Creators" value={activeCreators.length.toString()} icon={<Users size={20} />} />
           <KpiCard label="Total Followers" value={formatNumber(totalFollowers)} delta={3.8} deltaLabel="30D" icon={<Globe size={20} />} />
           <KpiCard label="Avg Weighted Score" value={avgScore.toFixed(2) + '%'} accent icon={<Award size={20} />} />
-          <KpiCard label="Best Performer" value={bestPerformer.name.split(' ')[0]} icon={<Star size={20} />} />
+          <KpiCard label="Best Performer" value={bestPerformer?.name.split(' ')[0] || '—'} icon={<Star size={20} />} />
         </div>
+
+        {!clientsLoading && !showDemoData && (
+          <div className="pbi-card p-8 text-center animate-fade-in">
+            <h1 className="text-xl font-bold tracking-tight text-foreground">Dashboard vide</h1>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Votre compte est actif. Les données apparaîtront ici dès qu'une marque sera associée à votre compte.
+            </p>
+          </div>
+        )}
 
         {/* Leaderboard Table */}
         <div className="pbi-card animate-fade-in">
@@ -86,6 +100,13 @@ const AgencyOverview = () => {
                     <td className="p-3 text-center"><StatusBadge status={creator.status} /></td>
                   </tr>
                 ))}
+                {sorted.length === 0 && (
+                  <tr>
+                    <td colSpan={8} className="p-6 text-center text-sm text-muted-foreground">
+                      Aucune donnée disponible pour le moment.
+                    </td>
+                  </tr>
+                )}
               </tbody>
             </table>
           </div>
@@ -95,7 +116,7 @@ const AgencyOverview = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
           <ChartCard title="Total Reach per Platform (Weekly)">
             <ResponsiveContainer width="100%" height={260}>
-              <BarChart data={weeklyReachData}>
+              <BarChart data={showDemoData ? weeklyReachData : []}>
                 <CartesianGrid strokeDasharray="3 3" stroke="hsl(0,0%,23%)" />
                 <XAxis dataKey="week" tick={{ fontSize: 11, fill: 'hsl(0,0%,63%)' }} />
                 <YAxis tick={{ fontSize: 11, fill: 'hsl(0,0%,63%)' }} tickFormatter={formatNumber} />
@@ -110,7 +131,7 @@ const AgencyOverview = () => {
 
           <ChartCard title="Agency Follower Growth">
             <ResponsiveContainer width="100%" height={260}>
-              <LineChart data={followerGrowthData}>
+              <LineChart data={showDemoData ? followerGrowthData : []}>
                 <CartesianGrid strokeDasharray="3 3" stroke="hsl(0,0%,23%)" />
                 <XAxis dataKey="date" tick={{ fontSize: 11, fill: 'hsl(0,0%,63%)' }} />
                 <YAxis tick={{ fontSize: 11, fill: 'hsl(0,0%,63%)' }} tickFormatter={formatNumber} />
