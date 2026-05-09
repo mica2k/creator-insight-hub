@@ -1,11 +1,12 @@
-import { Home, User, BarChart3, Settings, ChevronLeft, ChevronRight, LogOut, Sparkles, Inbox, Ear, PieChart, DollarSign, Target, FileText } from 'lucide-react';
+import { Home, User, BarChart3, Settings, ChevronLeft, ChevronRight, LogOut, Sparkles, Inbox, Ear, PieChart, DollarSign, Target, FileText, Calendar, Building2, ShieldCheck } from 'lucide-react';
 import { NavLink } from '@/components/NavLink';
 import { useState } from 'react';
 import { useAuth } from '@/hooks/useAuth';
 import { useIsMobile } from '@/hooks/use-mobile';
+import { useUserRole } from '@/hooks/useUserRole';
 
-const navItems = [
-  { title: 'Dashboard', url: '/', icon: Home },
+const baseItems = [
+  { title: 'Dashboard', url: '/dashboard', icon: Home },
   { title: 'Analytics', url: '/analytics', icon: PieChart },
   { title: 'ROI & Conversions', url: '/roi', icon: DollarSign },
   { title: 'Benchmark', url: '/benchmark', icon: Target },
@@ -13,9 +14,13 @@ const navItems = [
   { title: 'Inbox', url: '/inbox', icon: Inbox },
   { title: 'Listening', url: '/listening', icon: Ear },
   { title: 'Tendances IA', url: '/trends', icon: Sparkles },
-  { title: 'Créateur', url: '/creator/1', icon: User },
-  { title: 'Comparaison', url: '/comparison', icon: BarChart3 },
+  { title: 'Rendez-vous', url: '/booking', icon: Calendar },
   { title: 'Paramètres', url: '/settings', icon: Settings },
+];
+
+const adminItems = [
+  { title: 'Marques', url: '/admin/clients', icon: Building2 },
+  { title: 'RDV (admin)', url: '/admin/calendar', icon: ShieldCheck },
 ];
 
 interface DashboardSidebarProps {
@@ -27,6 +32,8 @@ export function DashboardSidebar({ mobileOpen = false, onCloseMobile }: Dashboar
   const [collapsed, setCollapsed] = useState(false);
   const { signOut } = useAuth();
   const isMobile = useIsMobile();
+  const { isAdmin } = useUserRole();
+  const navItems = isAdmin ? [...baseItems, ...adminItems] : baseItems;
 
   // On mobile, render as overlay drawer
   if (isMobile) {
@@ -61,7 +68,7 @@ export function DashboardSidebar({ mobileOpen = false, onCloseMobile }: Dashboar
               <NavLink
                 key={item.url}
                 to={item.url}
-                end={item.url === '/'}
+                end={item.url === '/dashboard'}
                 onClick={onCloseMobile}
                 className="flex items-center gap-3 px-4 py-3 text-sm text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground transition-colors"
                 activeClassName="bg-sidebar-accent text-primary border-l-2 border-primary"
@@ -117,7 +124,7 @@ export function DashboardSidebar({ mobileOpen = false, onCloseMobile }: Dashboar
           <NavLink
             key={item.url}
             to={item.url}
-            end={item.url === '/'}
+            end={item.url === '/dashboard'}
             className={`flex items-center gap-3 px-4 py-2.5 text-sm text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground transition-colors ${collapsed ? 'justify-center px-0' : ''}`}
             activeClassName="bg-sidebar-accent text-primary border-l-2 border-primary"
           >
