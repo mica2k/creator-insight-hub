@@ -4,7 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
-import { useUserRole, useUserClients } from "@/hooks/useUserRole";
+import { useUserRole } from "@/hooks/useUserRole";
 import AgencyOverview from "./pages/AgencyOverview";
 import CreatorProfile from "./pages/CreatorProfile";
 import PlatformComparison from "./pages/PlatformComparison";
@@ -40,16 +40,6 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }
 
-function RequireAccess({ children }: { children: React.ReactNode }) {
-  const { user, loading: authLoading } = useAuth();
-  const { isAdmin, loading: roleLoading } = useUserRole();
-  const { hasAccess, loading: clientsLoading } = useUserClients();
-  if (authLoading || roleLoading || clientsLoading) return <Spinner />;
-  if (!user) return <Navigate to="/login" replace />;
-  if (!isAdmin && !hasAccess) return <Navigate to="/unlock" replace />;
-  return <>{children}</>;
-}
-
 function RequireAdmin({ children }: { children: React.ReactNode }) {
   const { user, loading: authLoading } = useAuth();
   const { isAdmin, loading } = useUserRole();
@@ -67,17 +57,17 @@ const AppRoutes = () => {
       <Route path="/" element={<LandingPage />} />
       <Route path="/login" element={user ? <Navigate to="/dashboard" replace /> : <LoginPage />} />
       <Route path="/unlock" element={<ProtectedRoute><UnlockPage /></ProtectedRoute>} />
-      <Route path="/dashboard" element={<RequireAccess><AgencyOverview /></RequireAccess>} />
-      <Route path="/creator/:id" element={<RequireAccess><CreatorProfile /></RequireAccess>} />
-      <Route path="/comparison" element={<RequireAccess><PlatformComparison /></RequireAccess>} />
-      <Route path="/inbox" element={<RequireAccess><InboxPage /></RequireAccess>} />
-      <Route path="/listening" element={<RequireAccess><SocialListeningPage /></RequireAccess>} />
-      <Route path="/analytics" element={<RequireAccess><AnalyticsPage /></RequireAccess>} />
-      <Route path="/roi" element={<RequireAccess><RoiPage /></RequireAccess>} />
-      <Route path="/benchmark" element={<RequireAccess><BenchmarkPage /></RequireAccess>} />
-      <Route path="/reporting" element={<RequireAccess><ReportingPage /></RequireAccess>} />
-      <Route path="/trends" element={<RequireAccess><TrendsPage /></RequireAccess>} />
-      <Route path="/booking" element={<RequireAccess><BookingPage /></RequireAccess>} />
+      <Route path="/dashboard" element={<ProtectedRoute><AgencyOverview /></ProtectedRoute>} />
+      <Route path="/creator/:id" element={<ProtectedRoute><CreatorProfile /></ProtectedRoute>} />
+      <Route path="/comparison" element={<ProtectedRoute><PlatformComparison /></ProtectedRoute>} />
+      <Route path="/inbox" element={<ProtectedRoute><InboxPage /></ProtectedRoute>} />
+      <Route path="/listening" element={<ProtectedRoute><SocialListeningPage /></ProtectedRoute>} />
+      <Route path="/analytics" element={<ProtectedRoute><AnalyticsPage /></ProtectedRoute>} />
+      <Route path="/roi" element={<ProtectedRoute><RoiPage /></ProtectedRoute>} />
+      <Route path="/benchmark" element={<ProtectedRoute><BenchmarkPage /></ProtectedRoute>} />
+      <Route path="/reporting" element={<ProtectedRoute><ReportingPage /></ProtectedRoute>} />
+      <Route path="/trends" element={<ProtectedRoute><TrendsPage /></ProtectedRoute>} />
+      <Route path="/booking" element={<ProtectedRoute><BookingPage /></ProtectedRoute>} />
       <Route path="/settings" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />
       <Route path="/admin/clients" element={<RequireAdmin><AdminClientsPage /></RequireAdmin>} />
       <Route path="/admin/clients/:id" element={<RequireAdmin><AdminClientDetailPage /></RequireAdmin>} />
