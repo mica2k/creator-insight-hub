@@ -24,12 +24,14 @@ export function useUserRole() {
 }
 
 export function useUserClients() {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const [clientIds, setClientIds] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (authLoading) return;
     if (!user) { setClientIds([]); setLoading(false); return; }
+    setLoading(true);
     supabase
       .from('user_clients')
       .select('client_id')
@@ -38,7 +40,7 @@ export function useUserClients() {
         setClientIds((data || []).map(r => r.client_id));
         setLoading(false);
       });
-  }, [user]);
+  }, [user, authLoading]);
 
-  return { clientIds, hasAccess: clientIds.length > 0, loading };
+  return { clientIds, hasAccess: clientIds.length > 0, loading: loading || authLoading };
 }
