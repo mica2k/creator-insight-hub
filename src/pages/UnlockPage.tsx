@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { toast } from '@/hooks/use-toast';
-import { KeyRound, LogOut } from 'lucide-react';
+import { KeyRound, LayoutDashboard, LogOut } from 'lucide-react';
 
 const UnlockPage = () => {
   const [code, setCode] = useState('');
@@ -32,8 +32,8 @@ const UnlockPage = () => {
           <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-primary/10 flex items-center justify-center">
             <KeyRound className="text-primary" size={28} />
           </div>
-          <h1 className="text-2xl font-bold">Activez votre accès</h1>
-          <p className="text-muted-foreground text-sm mt-2">Saisissez la clé d'accès fournie par votre agence pour débloquer vos données.</p>
+          <h1 className="text-2xl font-bold">Associer une marque</h1>
+          <p className="text-muted-foreground text-sm mt-2">La clé d'accès est optionnelle. Sans clé, vous accédez à un dashboard vide.</p>
         </div>
 
         <form onSubmit={submit} className="pbi-card p-6 space-y-4">
@@ -49,7 +49,14 @@ const UnlockPage = () => {
             />
           </div>
           <button disabled={loading} className="w-full py-2.5 bg-primary text-primary-foreground font-semibold text-sm rounded-md hover:opacity-90 disabled:opacity-50">
-            {loading ? 'Vérification…' : "Débloquer l'accès"}
+            {loading ? 'Vérification…' : 'Associer la marque'}
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate('/dashboard')}
+            className="w-full py-2.5 border border-border text-foreground font-semibold text-sm rounded-md hover:bg-secondary transition-colors inline-flex items-center justify-center gap-2"
+          >
+            <LayoutDashboard size={16} /> Continuer sans clé
           </button>
         </form>
 
