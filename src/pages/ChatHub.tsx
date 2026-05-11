@@ -94,6 +94,16 @@ export default function ChatHub() {
   }, [status, routeConvId, messages.length, navigate]);
 
   if (authLoading || !user) return null;
+  if (initialMessages === null) {
+    return (
+      <div className="flex h-screen w-full bg-background">
+        <ConversationSidebar refreshKey={refreshKey} />
+        <main className="flex-1 flex items-center justify-center">
+          <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+        </main>
+      </div>
+    );
+  }
 
   const showHero = !routeConvId && messages.length === 0;
 
