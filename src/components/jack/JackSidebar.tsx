@@ -4,7 +4,7 @@ import {
   Plus, MessageSquare, Trash2,
   ChevronDown, ChevronRight,
   LayoutDashboard, BarChart3, FileText, Wallet, Trophy, TrendingUp,
-  Inbox, Ear,
+  Inbox, Ear, PlugZap,
 } from "lucide-react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
@@ -112,6 +112,12 @@ export function JackSidebar({ refreshKey = 0 }: { refreshKey?: number }) {
               ))}
             </div>
           )}
+        </div>
+
+        <div className="mt-5 mb-3">
+          <SideLink to="/connections" icon={PlugZap} active={pathname === "/connections"}>
+            Connexions sociales
+          </SideLink>
         </div>
       </div>
     </aside>
