@@ -1,14 +1,13 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import {
-  Plus, MessageSquare, Trash2, Settings, LogOut,
+  Plus, MessageSquare, Trash2,
   ChevronDown, ChevronRight,
   LayoutDashboard, BarChart3, FileText, Wallet, Trophy, TrendingUp,
-  Inbox, Ear, Calendar, Building2, ShieldCheck,
+  Inbox, Ear,
 } from "lucide-react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
-import { useUserRole } from "@/hooks/useUserRole";
 import { JackLogo } from "./JackLogo";
 
 interface Conversation {
@@ -26,17 +25,15 @@ const AGENCY_LINKS = [
   { to: "/trends", icon: TrendingUp, label: "Tendances" },
   { to: "/inbox", icon: Inbox, label: "Inbox" },
   { to: "/listening", icon: Ear, label: "Social Listening" },
-  { to: "/booking", icon: Calendar, label: "Rendez-vous" },
 ];
 
 export function JackSidebar({ refreshKey = 0 }: { refreshKey?: number }) {
-  const { user, signOut } = useAuth();
-  const { isAdmin } = useUserRole();
+  const { user } = useAuth();
   const { id: activeId } = useParams();
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const [convos, setConvos] = useState<Conversation[]>([]);
-  const initialAgencyOpen = AGENCY_LINKS.some((l) => pathname.startsWith(l.to)) || pathname.startsWith("/admin");
+  const initialAgencyOpen = AGENCY_LINKS.some((l) => pathname.startsWith(l.to));
   const [agencyOpen, setAgencyOpen] = useState(initialAgencyOpen);
 
   useEffect(() => {
@@ -113,26 +110,9 @@ export function JackSidebar({ refreshKey = 0 }: { refreshKey?: number }) {
                   {l.label}
                 </SideLink>
               ))}
-              {isAdmin && (
-                <>
-                  <SideLink to="/admin/clients" icon={Building2} active={pathname.startsWith("/admin/clients")}>Marques (admin)</SideLink>
-                  <SideLink to="/admin/calendar" icon={ShieldCheck} active={pathname === "/admin/calendar"}>RDV (admin)</SideLink>
-                </>
-              )}
             </div>
           )}
         </div>
-      </div>
-
-      <div className="border-t border-sidebar-border p-2 space-y-0.5">
-        <SideLink to="/settings" icon={Settings} active={pathname === "/settings"}>Paramètres</SideLink>
-        <button
-          onClick={signOut}
-          className="w-full flex items-center gap-2 rounded-lg px-2 py-1.5 text-[13px] text-sidebar-foreground hover:bg-sidebar-accent/60 hover:text-destructive transition-colors"
-        >
-          <LogOut size={13} />
-          Déconnexion
-        </button>
       </div>
     </aside>
   );

@@ -9,7 +9,6 @@ import AgencyOverview from "./pages/AgencyOverview";
 import CreatorProfile from "./pages/CreatorProfile";
 import PlatformComparison from "./pages/PlatformComparison";
 import TrendsPage from "./pages/TrendsPage";
-import SettingsPage from "./pages/SettingsPage";
 import LoginPage from "./pages/LoginPage";
 import NotFound from "./pages/NotFound";
 import InboxPage from "./pages/InboxPage";
@@ -19,10 +18,6 @@ import ReportingPage from "./pages/ReportingPage";
 import RoiPage from "./pages/RoiPage";
 import BenchmarkPage from "./pages/BenchmarkPage";
 import LandingPage from "./pages/LandingPage";
-import BookingPage from "./pages/BookingPage";
-import AdminClientsPage from "./pages/admin/AdminClientsPage";
-import AdminClientDetailPage from "./pages/admin/AdminClientDetailPage";
-import AdminCalendarPage from "./pages/admin/AdminCalendarPage";
 import ChatHub from "./pages/ChatHub";
 
 const queryClient = new QueryClient();
@@ -37,15 +32,6 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth();
   if (loading) return <Spinner />;
   if (!user) return <Navigate to="/login" replace />;
-  return <>{children}</>;
-}
-
-function RequireAdmin({ children }: { children: React.ReactNode }) {
-  const { user, loading: authLoading } = useAuth();
-  const { isAdmin, loading } = useUserRole();
-  if (authLoading || loading) return <Spinner />;
-  if (!user) return <Navigate to="/login" replace />;
-  if (!isAdmin) return <Navigate to="/" replace />;
   return <>{children}</>;
 }
 
@@ -68,11 +54,6 @@ const AppRoutes = () => {
       <Route path="/benchmark" element={<ProtectedRoute><BenchmarkPage /></ProtectedRoute>} />
       <Route path="/reporting" element={<ProtectedRoute><ReportingPage /></ProtectedRoute>} />
       <Route path="/trends" element={<ProtectedRoute><TrendsPage /></ProtectedRoute>} />
-      <Route path="/booking" element={<ProtectedRoute><BookingPage /></ProtectedRoute>} />
-      <Route path="/settings" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />
-      <Route path="/admin/clients" element={<RequireAdmin><AdminClientsPage /></RequireAdmin>} />
-      <Route path="/admin/clients/:id" element={<RequireAdmin><AdminClientDetailPage /></RequireAdmin>} />
-      <Route path="/admin/calendar" element={<RequireAdmin><AdminCalendarPage /></RequireAdmin>} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   );
