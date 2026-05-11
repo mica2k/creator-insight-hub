@@ -19,11 +19,11 @@ import ReportingPage from "./pages/ReportingPage";
 import RoiPage from "./pages/RoiPage";
 import BenchmarkPage from "./pages/BenchmarkPage";
 import LandingPage from "./pages/LandingPage";
-import UnlockPage from "./pages/UnlockPage";
 import BookingPage from "./pages/BookingPage";
 import AdminClientsPage from "./pages/admin/AdminClientsPage";
 import AdminClientDetailPage from "./pages/admin/AdminClientDetailPage";
 import AdminCalendarPage from "./pages/admin/AdminCalendarPage";
+import ChatHub from "./pages/ChatHub";
 
 const queryClient = new QueryClient();
 
@@ -45,7 +45,7 @@ function RequireAdmin({ children }: { children: React.ReactNode }) {
   const { isAdmin, loading } = useUserRole();
   if (authLoading || loading) return <Spinner />;
   if (!user) return <Navigate to="/login" replace />;
-  if (!isAdmin) return <Navigate to="/dashboard" replace />;
+  if (!isAdmin) return <Navigate to="/" replace />;
   return <>{children}</>;
 }
 
@@ -54,10 +54,11 @@ const AppRoutes = () => {
   if (loading) return <Spinner />;
   return (
     <Routes>
-      <Route path="/" element={<LandingPage />} />
-      <Route path="/login" element={user ? <Navigate to="/dashboard" replace /> : <LoginPage />} />
-      <Route path="/unlock" element={<ProtectedRoute><UnlockPage /></ProtectedRoute>} />
-      <Route path="/dashboard" element={<ProtectedRoute><AgencyOverview /></ProtectedRoute>} />
+      <Route path="/" element={user ? <ChatHub /> : <LandingPage />} />
+      <Route path="/c/:id" element={<ProtectedRoute><ChatHub /></ProtectedRoute>} />
+      <Route path="/login" element={user ? <Navigate to="/" replace /> : <LoginPage />} />
+      <Route path="/dashboard" element={<Navigate to="/views" replace />} />
+      <Route path="/views" element={<ProtectedRoute><AgencyOverview /></ProtectedRoute>} />
       <Route path="/creator/:id" element={<ProtectedRoute><CreatorProfile /></ProtectedRoute>} />
       <Route path="/comparison" element={<ProtectedRoute><PlatformComparison /></ProtectedRoute>} />
       <Route path="/inbox" element={<ProtectedRoute><InboxPage /></ProtectedRoute>} />
