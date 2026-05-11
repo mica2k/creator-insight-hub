@@ -67,15 +67,6 @@ export function DashboardSidebar({ mobileOpen = false, onCloseMobile }: Dashboar
               </NavLink>
             ))}
           </nav>
-          <div className="border-t border-sidebar-border p-2">
-            <button
-              onClick={signOut}
-              className="flex items-center gap-3 w-full px-3 py-2 text-sm text-sidebar-foreground hover:bg-sidebar-accent hover:text-destructive rounded transition-colors"
-            >
-              <LogOut size={16} />
-              <span>Déconnexion</span>
-            </button>
-          </div>
         </aside>
       </>
     );
@@ -122,16 +113,6 @@ export function DashboardSidebar({ mobileOpen = false, onCloseMobile }: Dashboar
           </NavLink>
         ))}
       </nav>
-
-      <div className="border-t border-sidebar-border p-2">
-        <button
-          onClick={signOut}
-          className={`flex items-center gap-3 w-full px-3 py-2 text-sm text-sidebar-foreground hover:bg-sidebar-accent hover:text-destructive rounded transition-colors ${collapsed ? 'justify-center px-0' : ''}`}
-        >
-          <LogOut size={16} />
-          {!collapsed && <span>Déconnexion</span>}
-        </button>
-      </div>
     </aside>
   );
 }
