@@ -4,7 +4,6 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
-import { useUserRole } from "@/hooks/useUserRole";
 import AgencyOverview from "./pages/AgencyOverview";
 import CreatorProfile from "./pages/CreatorProfile";
 import PlatformComparison from "./pages/PlatformComparison";
