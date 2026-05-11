@@ -34,7 +34,7 @@ const LoginPage = () => {
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
-        navigate('/dashboard');
+        navigate('/');
       }
     } catch (error: any) {
       toast({
