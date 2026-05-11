@@ -5,15 +5,16 @@ import { useNavigate, useParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { ChatComposer } from "@/components/chat/ChatComposer";
-import { MessageList } from "@/components/chat/MessageList";
-import { ConversationSidebar } from "@/components/chat/ConversationSidebar";
-import { Sparkles, BarChart3, Lightbulb, FileText, TrendingUp } from "lucide-react";
+import { MessageList, type ArtifactPayload } from "@/components/chat/MessageList";
+import { JackSidebar } from "@/components/jack/JackSidebar";
+import { ArtifactPanel } from "@/components/jack/ArtifactPanel";
+import { JackLogo } from "@/components/jack/JackLogo";
 
 const SUGGESTIONS = [
-  { icon: BarChart3, label: "Aperçu de mes marques", prompt: "Donne-moi un aperçu rapide de toutes mes marques avec leurs KPIs principaux." },
-  { icon: TrendingUp, label: "Top vidéos du mois", prompt: "Quelles sont mes 5 meilleures vidéos sur YouTube et Instagram ce mois-ci ? Affiche-les dans un tableau." },
-  { icon: Lightbulb, label: "Idées de contenu", prompt: "Propose-moi 5 idées de vidéos YouTube pour une marque lifestyle, format long." },
-  { icon: FileText, label: "Rapport client", prompt: "Génère un mini rapport de performance avec un graphique des engagements par plateforme." },
+  "Donne-moi un aperçu de toutes mes marques.",
+  "Top 5 vidéos YouTube ce mois-ci, sous forme de tableau.",
+  "5 idées de vidéos pour une marque lifestyle.",
+  "Génère un graphique d'engagement par plateforme.",
 ];
 
 export default function ChatHub() {
