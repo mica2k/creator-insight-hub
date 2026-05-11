@@ -10,7 +10,7 @@ import { JackSidebar } from "@/components/jack/JackSidebar";
 import { ArtifactPanel } from "@/components/jack/ArtifactPanel";
 import { JackLogo } from "@/components/jack/JackLogo";
 
-import { LayoutDashboard, BarChart3, FileText, Wallet, Trophy, TrendingUp, Inbox, Ear } from "lucide-react";
+import { LayoutDashboard, BarChart3, FileText, Wallet, Trophy, TrendingUp, Inbox, Ear, PlugZap } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const SUGGESTIONS = [
@@ -21,6 +21,7 @@ const SUGGESTIONS = [
 ];
 
 const HOME_WIDGETS = [
+  { to: "/connections", icon: PlugZap, label: "Connexions sociales", desc: "YouTube, Instagram, Facebook, TikTok" },
   { to: "/views", icon: LayoutDashboard, label: "Vues & Dashboards", desc: "Vue d'ensemble agence" },
   { to: "/analytics", icon: BarChart3, label: "Analytics", desc: "Performances détaillées" },
   { to: "/reporting", icon: FileText, label: "Reporting", desc: "Rapports clients" },
@@ -28,7 +29,6 @@ const HOME_WIDGETS = [
   { to: "/benchmark", icon: Trophy, label: "Benchmark", desc: "Comparaison concurrents" },
   { to: "/trends", icon: TrendingUp, label: "Tendances", desc: "Sujets émergents" },
   { to: "/inbox", icon: Inbox, label: "Inbox", desc: "Messages unifiés" },
-  { to: "/listening", icon: Ear, label: "Social Listening", desc: "Veille de marque" },
 ];
 
 export default function ChatHub() {

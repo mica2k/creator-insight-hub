@@ -18,6 +18,7 @@ import RoiPage from "./pages/RoiPage";
 import BenchmarkPage from "./pages/BenchmarkPage";
 import LandingPage from "./pages/LandingPage";
 import ChatHub from "./pages/ChatHub";
+import ConnectionsPage from "./pages/ConnectionsPage";
 
 const queryClient = new QueryClient();
 
@@ -53,6 +54,8 @@ const AppRoutes = () => {
       <Route path="/benchmark" element={<ProtectedRoute><BenchmarkPage /></ProtectedRoute>} />
       <Route path="/reporting" element={<ProtectedRoute><ReportingPage /></ProtectedRoute>} />
       <Route path="/trends" element={<ProtectedRoute><TrendsPage /></ProtectedRoute>} />
+      <Route path="/connections" element={<ProtectedRoute><ConnectionsPage /></ProtectedRoute>} />
+      <Route path="/settings" element={<Navigate to="/connections" replace />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   );
