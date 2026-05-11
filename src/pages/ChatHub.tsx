@@ -5,15 +5,16 @@ import { useNavigate, useParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { ChatComposer } from "@/components/chat/ChatComposer";
-import { MessageList } from "@/components/chat/MessageList";
-import { ConversationSidebar } from "@/components/chat/ConversationSidebar";
-import { Sparkles, BarChart3, Lightbulb, FileText, TrendingUp } from "lucide-react";
+import { MessageList, type ArtifactPayload } from "@/components/chat/MessageList";
+import { JackSidebar } from "@/components/jack/JackSidebar";
+import { ArtifactPanel } from "@/components/jack/ArtifactPanel";
+import { JackLogo } from "@/components/jack/JackLogo";
 
 const SUGGESTIONS = [
-  { icon: BarChart3, label: "Aperçu de mes marques", prompt: "Donne-moi un aperçu rapide de toutes mes marques avec leurs KPIs principaux." },
-  { icon: TrendingUp, label: "Top vidéos du mois", prompt: "Quelles sont mes 5 meilleures vidéos sur YouTube et Instagram ce mois-ci ? Affiche-les dans un tableau." },
-  { icon: Lightbulb, label: "Idées de contenu", prompt: "Propose-moi 5 idées de vidéos YouTube pour une marque lifestyle, format long." },
-  { icon: FileText, label: "Rapport client", prompt: "Génère un mini rapport de performance avec un graphique des engagements par plateforme." },
+  "Donne-moi un aperçu de toutes mes marques.",
+  "Top 5 vidéos YouTube ce mois-ci, sous forme de tableau.",
+  "5 idées de vidéos pour une marque lifestyle.",
+  "Génère un graphique d'engagement par plateforme.",
 ];
 
 export default function ChatHub() {
@@ -22,6 +23,7 @@ export default function ChatHub() {
   const [refreshKey, setRefreshKey] = useState(0);
   const [initialMessages, setInitialMessages] = useState<UIMessage[] | null>(null);
   const [accessToken, setAccessToken] = useState<string | null>(null);
+  const [artifact, setArtifact] = useState<ArtifactPayload | null>(null);
 
   // Get session token for edge function auth
   useEffect(() => {
@@ -57,9 +59,9 @@ export default function ChatHub() {
   if (initialMessages === null || !accessToken) {
     return (
       <div className="flex h-screen w-full bg-background">
-        <ConversationSidebar refreshKey={refreshKey} />
+        <JackSidebar refreshKey={refreshKey} />
         <main className="flex-1 flex items-center justify-center">
-          <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+          <div className="w-6 h-6 border-2 border-foreground/30 border-t-transparent rounded-full animate-spin" />
         </main>
       </div>
     );
@@ -73,6 +75,9 @@ export default function ChatHub() {
       accessToken={accessToken}
       refreshKey={refreshKey}
       onNewConversation={() => setRefreshKey((k) => k + 1)}
+      artifact={artifact}
+      onOpenArtifact={setArtifact}
+      onCloseArtifact={() => setArtifact(null)}
     />
   );
 }
@@ -83,12 +88,18 @@ function ChatSurface({
   accessToken,
   refreshKey,
   onNewConversation,
+  artifact,
+  onOpenArtifact,
+  onCloseArtifact,
 }: {
   routeConvId?: string;
   initialMessages: UIMessage[];
   accessToken: string;
   refreshKey: number;
   onNewConversation: () => void;
+  artifact: ArtifactPayload | null;
+  onOpenArtifact: (a: ArtifactPayload) => void;
+  onCloseArtifact: () => void;
 }) {
   const navigate = useNavigate();
   const transport = useMemo(() => {
@@ -131,59 +142,58 @@ function ChatSurface({
 
   return (
     <div className="flex h-screen w-full bg-background">
-      <ConversationSidebar refreshKey={refreshKey} />
+      <JackSidebar refreshKey={refreshKey} />
 
       <main className="flex-1 flex flex-col min-w-0 overflow-hidden">
         <div className="flex-1 overflow-y-auto">
-          <div className="max-w-3xl mx-auto px-4 md:px-6 pt-8">
+          <div className="max-w-2xl mx-auto px-4 md:px-6 pt-10">
             {showHero ? (
-              <div className="flex flex-col items-center text-center pt-16 pb-8">
-                <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-5">
-                  <Sparkles size={26} className="text-primary" />
-                </div>
-                <h1 className="text-3xl md:text-4xl font-bold text-foreground tracking-tight">
-                  Que peut faire <span className="text-primary">StreamBox AI</span> pour vous ?
+              <div className="flex flex-col items-center text-center pt-20 pb-6">
+                <JackLogo size={48} className="mb-5" />
+                <h1 className="font-serif text-[2.25rem] md:text-[2.5rem] font-medium text-foreground tracking-tight leading-tight">
+                  Bonjour, je suis <span className="italic">Jack</span>.
                 </h1>
-                <p className="text-muted-foreground mt-3 max-w-lg">
-                  Demandez à l'agent d'analyser vos vidéos, comparer vos créateurs, générer des rapports ou trouver des idées de contenu.
+                <p className="text-muted-foreground mt-3 max-w-md text-[15px]">
+                  Votre copilote vidéo & marketing. Demandez-moi d'analyser vos créateurs, comparer vos plateformes ou générer un rapport.
                 </p>
               </div>
             ) : (
-              <MessageList messages={messages} status={status} />
+              <MessageList messages={messages} status={status} onOpenArtifact={onOpenArtifact} />
             )}
           </div>
         </div>
 
-        <div className="border-t border-border bg-background">
-          <div className="max-w-3xl mx-auto px-4 md:px-6 py-4 space-y-3">
-            {showHero && (
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-                {SUGGESTIONS.map((s) => (
-                  <button
-                    key={s.label}
-                    onClick={() => sendMessage({ text: s.prompt })}
-                    disabled={!transport}
-                    className="flex flex-col items-start gap-1.5 rounded-xl border border-border bg-card hover:border-primary/40 hover:bg-muted/30 transition-colors p-3 text-left disabled:opacity-50"
-                  >
-                    <s.icon size={16} className="text-primary" />
-                    <span className="text-xs font-medium text-foreground leading-snug">{s.label}</span>
-                  </button>
-                ))}
-              </div>
-            )}
+        <div className="bg-background">
+          <div className="max-w-2xl mx-auto px-4 md:px-6 py-4 space-y-3">
             <ChatComposer
               status={status}
               autoFocus
               onSend={(text) => sendMessage({ text })}
               onStop={stop}
-              placeholder={transport ? "Demande à StreamBox AI…" : "Connexion en cours…"}
+              placeholder={transport ? "Demande à Jack…" : "Connexion en cours…"}
             />
-            <div className="text-[11px] text-center text-muted-foreground">
-              StreamBox AI peut commettre des erreurs. Vérifiez les chiffres importants.
+            {showHero && (
+              <div className="flex flex-wrap justify-center gap-2 pt-2">
+                {SUGGESTIONS.map((s) => (
+                  <button
+                    key={s}
+                    onClick={() => sendMessage({ text: s })}
+                    disabled={!transport}
+                    className="rounded-full border border-border bg-card hover:bg-muted/60 hover:border-foreground/30 transition-colors px-3.5 py-1.5 text-xs text-foreground/80 disabled:opacity-50"
+                  >
+                    {s}
+                  </button>
+                ))}
+              </div>
+            )}
+            <div className="text-[11px] text-center text-muted-foreground pt-1">
+              Jack peut se tromper. Vérifiez les chiffres importants.
             </div>
           </div>
         </div>
       </main>
+
+      <ArtifactPanel artifact={artifact} onClose={onCloseArtifact} />
     </div>
   );
 }

@@ -1,131 +1,129 @@
-## Vision
 
-Transformer StreamBox en **agent IA conversationnel** dédié aux agences vidéo et marques. Au lieu d'un dashboard rigide, l'utilisateur parle à un agent qui analyse ses comptes sociaux, ses créateurs, ses campagnes vidéo et génère graphiques, rapports et insights à la demande. Le dashboard existant devient un panneau secondaire ("Vues sauvegardées") accessible depuis le chat.
+# Jack by StreamBox — refonte façon Claude
 
-## Nouvelle architecture UX
+## 1. Identité & branding
 
-### Écran principal après login : `/` (Hub IA)
-- Grosse barre de chat centrée style Perplexity, avec suggestions de prompts contextuels :
-  - "Compare les perfs de mes créateurs sur YouTube ce mois"
-  - "Quels sont mes 3 reels Instagram les plus engageants ?"
-  - "Génère un rapport client pour [marque]"
-  - "Idées de contenu vidéo pour [marque] basées sur les tendances"
-- Sélecteur de marque/contexte en haut (toutes mes marques / une marque spécifique)
-- Historique des conversations dans une sidebar gauche fine et rétractable
-- Cartes "Insights du jour" générées automatiquement sous la barre
+- Renommer partout l'agent en **Jack** (sous-titre "by StreamBox").
+- Logo : petite pastille ronde crème avec un "J" serif + point bleu accent (généré, remplace l'icône `Sparkles`).
+- Tagline accueil : *"Bonjour, je suis Jack. Votre copilote vidéo & marketing."*
+- Suppression du bandeau hero "StreamBox AI" actuel, remplacé par une intro Claude-like : grand titre serif centré + 4 suggestions discrètes en pilules sous le composer.
 
-### Réponses de l'agent
-L'agent répond en **streaming markdown** + composants riches inline :
-- Tableaux de créateurs/posts cliquables
-- Mini graphiques (Recharts) générés depuis la donnée
-- Cartes KPI
-- Suggestions d'actions ("Programmer ce post", "Exporter en PDF")
-- Boutons d'action ("Voir le détail", "Ouvrir dans dashboard")
+## 2. Direction visuelle (style Claude + bleu StreamBox)
 
-### Panneaux secondaires (accessibles depuis le chat ou la sidebar)
-- **Dashboards** : vues sauvegardées (l'ancien `/dashboard` devient `/views`)
-- **Contenu** : Inbox, Listening, Posts
-- **Marques** (admin) : gestion clients
-- **Rendez-vous** : booking calendar
-- **Paramètres**
+Palette (ajoutée à `index.css`, tokens HSL) :
+- `--background` : crème cassé `#F7F4EE`
+- `--surface` : blanc cassé `#FBF9F4` (cards, sidebar)
+- `--foreground` : noir doux `#1F1B16`
+- `--muted-foreground` : taupe `#7A7164`
+- `--border` : sable `#E8E1D4`
+- `--primary` (Jack accent) : bleu StreamBox conservé `#2196F3` mais désaturé légèrement pour s'accorder au crème → utilisé pour CTA, liens, focus, badges actifs
+- `--accent` : terracotta doux `#C77B5C` pour highlights secondaires (badges tool, citations)
+- Mode sombre : noir chaud `#1A1714` + crème inversée
 
-### Deux profils utilisateur
-- **Agence (admin)** : voit toutes les marques, peut switcher de contexte, gérer les clients, inviter
-- **Marque (client)** : voit uniquement ses propres données, agent IA scopé à sa marque
+Typo :
+- Headings & messages assistant en **serif** : `"Source Serif 4"` (proche de Tiempos/Claude) via Google Fonts
+- Body, UI, composer en **`Plus Jakarta Sans`** (conservé)
+- Bulles user : pas de bulle colorée — texte foreground sur fond `surface` arrondi, pour rester sobre comme Claude ; côté assistant pas de fond du tout
 
-## Fix du bug de sécurité actuel
+Détails Claude-like :
+- Densité aérée (line-height 1.65 sur l'assistant)
+- Coins arrondis 12-16px
+- Aucune ombre marquée, juste 1px border `--border`
+- Animations courtes (150ms ease-out)
 
-Le problème actuel : l'écran `/unlock` est encore dans le flux et bloque les utilisateurs, le rôle admin ne se propage pas correctement, et `useUserRole` peut renvoyer un état incohérent pendant le chargement.
+## 3. Layout général
 
-Corrections :
-1. Supprimer complètement la page `/unlock` et toute notion de "clé d'accès" côté UX (les tables restent en base mais ne sont plus exposées)
-2. Simplifier `useUserRole` : un seul hook qui renvoie `{ role: 'admin' | 'user' | null, loading }` basé sur `user_roles`
-3. Après login → redirect vers `/` (Hub IA) systématiquement, jamais `/unlock`
-4. Les routes admin sont protégées par `<RequireAdmin>` mais ne redirigent plus en boucle
-5. Pour les marques clientes : si aucun `user_clients` lié, l'agent affiche un message accueillant "Demandez à votre agence de vous associer une marque" — pas de blocage
-
-## Backend (réutilise l'existant + ajouts)
-
-Tables conservées : `clients`, `user_clients`, `user_roles`, `appointments`, `profiles`.
-Tables retirées de l'UX : `access_keys` (gardée en DB, plus utilisée).
-
-Nouvelles tables :
-- `conversations` : id, user_id, client_id (nullable, pour scoper à une marque), title, created_at
-- `messages` : id, conversation_id, role ('user'|'assistant'|'tool'), parts (jsonb), created_at
-
-RLS : chaque user voit ses propres conversations ; admins voient tout.
-
-## Edge function : `ai-agent`
-
-Une edge function unique qui :
-- Reçoit `{ messages, conversation_id, client_id }`
-- Utilise Vercel AI SDK + Lovable AI Gateway (`google/gemini-3-flash-preview` par défaut)
-- System prompt : "Tu es l'assistant IA d'une agence vidéo / marque. Tu analyses des données sociales (YouTube, Instagram, Facebook) et tu réponds avec insights, tableaux et graphiques."
-- Tools définis (AI SDK `tool()`) :
-  - `getCreators(clientId)` — liste les créateurs d'une marque
-  - `getCreatorStats(creatorId, period)` — stats détaillées
-  - `getTopPosts(clientId, platform, limit)` — meilleurs posts
-  - `comparePeriods(clientId, period1, period2)` — comparaison
-  - `generateChart(type, data)` — renvoie une spec de graphique à afficher
-  - `searchTrends(topic)` — tendances vidéo (réutilise `ai-trends` existant)
-  - `generateClientReport(clientId, period)` — résumé exécutif
-- Streaming via `streamText` + `toUIMessageStreamResponse`
-- Persistance via `onFinish` → écrit messages en DB
-- Scoping strict : si user n'est pas admin, force `client_id` à un de ses `user_clients`
-
-## Frontend nouveau
-
-### Composants principaux
-- `src/pages/ChatHub.tsx` — la nouvelle page racine après login
-- `src/components/chat/ChatComposer.tsx` — barre de saisie (PromptInput AI Elements pattern)
-- `src/components/chat/MessageList.tsx` — rendu `message.parts` avec markdown
-- `src/components/chat/ToolCallCard.tsx` — affichage des appels d'outil (accordion input/output)
-- `src/components/chat/ChartRenderer.tsx` — rend les graphiques Recharts depuis spec JSON
-- `src/components/chat/SuggestedPrompts.tsx` — chips de prompts contextuels
-- `src/components/chat/ConversationSidebar.tsx` — historique conversations
-- `src/components/ContextSwitcher.tsx` — sélecteur de marque actif
-- `src/hooks/useChat.ts` — wrapper autour de `@ai-sdk/react` `useChat`
-
-### Routing révisé
-```
-/              → ChatHub (public landing si non loggé, hub IA si loggé)
-/login         → LoginPage
-/c/:id         → ChatHub avec une conversation spécifique
-/views         → AgencyOverview (ancien dashboard, devient secondaire)
-/views/analytics, /views/roi, etc. → routes dashboard regroupées
-/inbox, /listening, /booking, /settings → conservées
-/admin/clients, /admin/calendar → conservées (admin only)
+```text
+┌─────────────┬─────────────────────────────┬──────────────────┐
+│  Sidebar    │   Chat Jack (centré 720px)   │  Artifacts panel │
+│  (260px)    │                              │  (rétractable)   │
+│             │   - Hero / messages          │                  │
+│  - Logo J   │   - Tool calls compacts      │  S'ouvre quand  │
+│  - Nouveau  │   - Composer en bas          │  Jack génère un  │
+│  - Récents  │                              │  graph / rapport │
+│  - Espace   │                              │  / tableau long  │
+│    agence ▾ │                              │                  │
+│  - Profil   │                              │                  │
+└─────────────┴─────────────────────────────┴──────────────────┘
 ```
 
-Sidebar repensée : Chat (primaire), Dashboards, Contenu, Marques (admin), RDV, Paramètres.
+- Sidebar collapsible (icon-only) via `shadcn/ui sidebar`.
+- Artifact panel : largeur 480px desktop, slide-in depuis la droite, fermable. Bouton "Ouvrir" sur chaque tool result lourd (chart, rapport, tableau >10 lignes).
+- Sur tablette : artifacts en sheet plein écran.
 
-## Identité visuelle (conserve la mémoire StreamBox)
-- Fond blanc, accent StreamBox blue `#2196F3`, Plus Jakarta Sans
-- Hub IA : centrage type Perplexity, beaucoup d'air autour de la barre, dégradé subtil bleu en arrière-plan
-- Bulles de chat : user à droite avec fond `secondary`, assistant à gauche pleine largeur sans bulle (style ChatGPT)
-- Tool cards : bordure fine, accent bleu sur l'icône, accordion shadcn
+## 4. Sidebar épurée
 
-## Détails techniques
+Sections :
+1. **Logo Jack** + bouton "Nouvelle conversation" (CTA bleu)
+2. **Récents** : 10 dernières conversations (titre tronqué, hover = supprimer)
+3. **Espace agence** (collapsible, fermé par défaut) :
+   - Vues & Dashboards → `/views`
+   - Analytics → `/analytics`
+   - Reporting → `/reporting`
+   - ROI → `/roi`
+   - Benchmark → `/benchmark`
+   - Tendances → `/trends`
+   - Inbox → `/inbox`
+   - Social Listening → `/listening`
+   - Booking → `/booking`
+   - Admin clients → `/admin/clients` (si role admin)
+4. **Bas de sidebar** : sélecteur de marque active (context switcher) + avatar utilisateur + Paramètres
 
-- Utiliser `@ai-sdk/react` (`useChat` + `DefaultChatTransport`) côté client, pointant vers l'edge function
-- Persistance des messages côté serveur via `onFinish` dans l'edge function (jamais côté client)
-- Les IDs de messages générés par Postgres (UUID), pas les IDs `msg_...` de l'AI SDK
-- Streaming : afficher loader optimiste pendant `status === 'submitted'`, puis tokens dès `streaming`
-- Graphiques : l'agent renvoie une spec JSON `{ type: 'bar'|'line'|'pie', data, dataKey }` que `ChartRenderer` transforme en composant Recharts
-- Migration nouvelle pour `conversations` + `messages` avec RLS strict
-- L'edge function utilise un client Supabase user-context (RLS) pour les lectures de données + service-role uniquement pour écrire les messages
+## 5. Composer & messages (façon Claude)
+
+- Composer : textarea sans bordure visible, fond `surface`, placeholder *"Demande à Jack…"*, bouton submit icône flèche ronde bleue en bas-droite (pattern AI Elements `PromptInputFooter`).
+- Pas de bulle pour l'assistant ; juste le texte rendu en serif.
+- Bulle user discrète : fond `surface` + border 1px, alignée à droite max 70%.
+- État loading : "Jack réfléchit…" en shimmer (composant `Shimmer` AI Elements).
+- Suggestions sous composer en mode hero : 4 pilules rondes textuelles ("Aperçu de mes marques", "Top vidéos du mois", "Idées de contenu", "Rapport client").
+- Composer **toujours focus** par défaut, après envoi, après changement de conversation.
+
+## 6. Tool calls + Artifacts
+
+- Tool call dans le flux = ligne compacte : `[icône domaine] Nom de l'outil · statut` repliable (accordion fermé par défaut).
+- Si l'output est un **chart**, **tableau long**, ou **rapport markdown long** → bouton secondaire *"Ouvrir dans le panneau"* qui pousse l'artifact dans le panneau droit.
+- Petits outputs (ex. `list_brands` court) restent inline.
+- Le panneau artifact garde un historique des artifacts de la conversation (onglets en haut), comme Claude.
+
+## 7. Routing
+
+- `/` → Jack (ChatHub renommé `JackHub.tsx`)
+- `/c/:id` → conversation
+- `/views`, `/analytics`, `/reporting`, `/roi`, `/benchmark`, `/trends`, `/inbox`, `/listening`, `/booking` → pages existantes, **enveloppées dans le même layout sidebar Jack** (pas leur propre sidebar) pour cohérence
+- `/admin/*` → conservé
+- `/login` → conservé, restylé crème
+
+## 8. Détails techniques
+
+- Installer AI Elements manquants si besoin : `bun x ai-elements@latest add conversation message prompt-input shimmer tool` (vérifier `MessageResponse` exporté).
+- Refacto `MessageList` → utiliser `Conversation`, `Message`, `MessageResponse`, `Tool` d'AI Elements.
+- Refacto `ChatComposer` → `PromptInput` + `PromptInputTextarea` + `PromptInputFooter` (submit dans le footer, `justify-end`).
+- Nouveau composant `ArtifactPanel.tsx` (state local côté `JackHub`, ouvert via callback depuis `MessageList`).
+- Nouveau composant `JackSidebar.tsx` (basé sur `shadcn/ui sidebar`, remplace `ConversationSidebar`).
+- Nouveau layout `JackLayout.tsx` qui wrap aussi les routes legacy.
+- Edge function `ai-agent` : renommer system prompt en *"Tu es Jack, l'IA de l'agence StreamBox…"*, ajouter dans la sortie des tools un flag `displayMode: "artifact" | "inline"` pour guider l'UI.
+- Logo Jack : générer un PNG transparent via imagegen (rond crème, "J" serif, point bleu).
+- Ajouter Google Fonts `Source Serif 4` dans `index.html`.
+- Mettre à jour `tailwind.config.ts` : `fontFamily.serif = ["Source Serif 4", "serif"]`, classe utilitaire `prose-jack` pour styler les réponses assistant en serif.
+
+## 9. Sécurité (suite du bug évoqué)
+
+- Confirmer la suppression de tout reliquat `/unlock` (déjà fait, vérifier).
+- `useUserRole` reste simple : retourne `{ role, loading }` depuis `user_roles`.
+- Toutes les routes accessibles à tout user connecté ; les pages legacy affichent un état vide doux *"Aucune marque associée — demande à ton agence un accès"* au lieu de bloquer.
+
+## 10. Hors scope (itérations suivantes)
+
+- Branchement réel API Meta / YouTube (Jack continue avec données démo)
+- Mode vocal
+- Génération d'images dans le chat
+- Versioning des artifacts (juste les afficher pour l'instant, pas de sauvegarde dédiée)
 
 ## Ordre d'exécution
 
-1. Migration DB : `conversations` + `messages` + RLS (validation requise)
-2. Suppression UX du flux `/unlock` + simplification `useUserRole` (fix sécurité)
-3. Edge function `ai-agent` avec tools de base (getCreators, getTopPosts, generateChart)
-4. Composants chat (ChatComposer, MessageList, ChartRenderer, ToolCallCard)
-5. Nouvelle `ChatHub` + routing + sidebar repensée
-6. Suggestions de prompts + historique + ContextSwitcher
-7. Itérations sur les tools (rapports, comparaisons, tendances)
-
-## Hors scope de cette première itération
-- Génération d'images / vidéos par l'agent (peut s'ajouter plus tard via Lovable AI image gen)
-- Connexion réelle aux APIs Meta/YouTube (les tools renvoient pour l'instant des données depuis nos tables — plus tard on branche les vraies API)
-- Mode vocal
+1. Tokens design + fonts + logo Jack
+2. `JackSidebar` + `JackLayout` + wrapping des routes legacy
+3. Refonte `JackHub` avec AI Elements (Conversation, Message, PromptInput, Shimmer)
+4. `ArtifactPanel` + intégration tool calls
+5. Renommage agent → Jack côté edge function + system prompt
+6. Polish responsive (collapse sidebar, sheet artifacts sur tablette)

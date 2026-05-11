@@ -32,7 +32,7 @@ export function ChatComposer({ onSend, onStop, status, placeholder, autoFocus }:
   return (
     <form
       onSubmit={(e) => { e.preventDefault(); submit(); }}
-      className="relative w-full rounded-2xl border border-border bg-card shadow-sm focus-within:border-primary/50 focus-within:shadow-md transition-all"
+      className="relative w-full rounded-2xl border border-border bg-card shadow-[0_1px_2px_rgba(0,0,0,0.04)] focus-within:border-foreground/30 transition-colors"
     >
       <textarea
         ref={ref}
@@ -45,8 +45,8 @@ export function ChatComposer({ onSend, onStop, status, placeholder, autoFocus }:
           }
         }}
         rows={1}
-        placeholder={placeholder ?? "Demande quelque chose à StreamBox AI…"}
-        className="w-full resize-none bg-transparent px-4 py-4 pr-14 text-sm placeholder:text-muted-foreground focus:outline-none min-h-[56px] max-h-48"
+        placeholder={placeholder ?? "Demande à Jack…"}
+        className="w-full resize-none bg-transparent px-5 py-4 pr-14 text-[15px] placeholder:text-muted-foreground focus:outline-none min-h-[60px] max-h-48"
         style={{ height: "auto" }}
         onInput={(e) => {
           const t = e.currentTarget;

@@ -2,48 +2,57 @@ import ReactMarkdown from "react-markdown";
 import type { UIMessage } from "ai";
 import { ToolCallCard } from "./ToolCallCard";
 import { ChartRenderer } from "./ChartRenderer";
-import { Sparkles, User } from "lucide-react";
+import { JackLogo } from "@/components/jack/JackLogo";
+import { ExternalLink } from "lucide-react";
 
 interface MessageListProps {
   messages: UIMessage[];
   status: string;
+  onOpenArtifact?: (artifact: ArtifactPayload) => void;
 }
 
-export function MessageList({ messages, status }: MessageListProps) {
+export type ArtifactPayload =
+  | { kind: "chart"; title: string; spec: any }
+  | { kind: "table"; title: string; rows: any[] }
+  | { kind: "report"; title: string; markdown: string };
+
+export function MessageList({ messages, status, onOpenArtifact }: MessageListProps) {
   return (
-    <div className="space-y-6 pb-32">
+    <div className="space-y-8 pb-32">
       {messages.map((m) => (
-        <MessageRow key={m.id} message={m} />
+        <MessageRow key={m.id} message={m} onOpenArtifact={onOpenArtifact} />
       ))}
       {status === "submitted" && (
         <div className="flex items-start gap-3 animate-fade-in">
-          <div className="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-            <Sparkles size={14} className="text-primary" />
-          </div>
-          <div className="flex items-center gap-1 pt-1.5">
-            <span className="w-2 h-2 rounded-full bg-primary/60 animate-pulse" />
-            <span className="w-2 h-2 rounded-full bg-primary/60 animate-pulse [animation-delay:200ms]" />
-            <span className="w-2 h-2 rounded-full bg-primary/60 animate-pulse [animation-delay:400ms]" />
-          </div>
+          <JackLogo size={26} />
+          <span className="font-serif italic text-foreground/60 pt-0.5 jack-shimmer">Jack réfléchit…</span>
         </div>
       )}
+      <style>{`
+        .jack-shimmer {
+          background: linear-gradient(90deg, hsl(var(--foreground) / 0.35) 0%, hsl(var(--foreground)) 50%, hsl(var(--foreground) / 0.35) 100%);
+          background-size: 200% 100%;
+          -webkit-background-clip: text;
+          background-clip: text;
+          color: transparent;
+          animation: jackShimmer 1.6s linear infinite;
+        }
+        @keyframes jackShimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+      `}</style>
     </div>
   );
 }
 
-function MessageRow({ message }: { message: UIMessage }) {
+function MessageRow({ message, onOpenArtifact }: { message: UIMessage; onOpenArtifact?: (a: ArtifactPayload) => void }) {
   if (message.role === "user") {
     const text = (message.parts ?? [])
       .filter((p: any) => p.type === "text")
       .map((p: any) => p.text)
       .join("");
     return (
-      <div className="flex items-start gap-3 justify-end">
-        <div className="max-w-[80%] rounded-2xl rounded-tr-sm bg-primary text-primary-foreground px-4 py-2.5 text-sm whitespace-pre-wrap">
+      <div className="flex justify-end">
+        <div className="max-w-[78%] rounded-2xl rounded-tr-md bg-card border border-border px-4 py-2.5 text-[15px] text-foreground whitespace-pre-wrap">
           {text}
-        </div>
-        <div className="w-7 h-7 rounded-full bg-secondary flex items-center justify-center shrink-0">
-          <User size={14} className="text-secondary-foreground" />
         </div>
       </div>
     );
@@ -51,14 +60,12 @@ function MessageRow({ message }: { message: UIMessage }) {
 
   return (
     <div className="flex items-start gap-3">
-      <div className="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-        <Sparkles size={14} className="text-primary" />
-      </div>
-      <div className="flex-1 min-w-0 space-y-2">
+      <JackLogo size={26} className="mt-0.5" />
+      <div className="flex-1 min-w-0 space-y-3">
         {(message.parts ?? []).map((part: any, i: number) => {
           if (part.type === "text") {
             return (
-              <div key={i} className="prose prose-sm max-w-none text-foreground prose-headings:text-foreground prose-strong:text-foreground prose-a:text-primary prose-table:text-sm">
+              <div key={i} className="prose-jack max-w-none">
                 <ReactMarkdown>{part.text}</ReactMarkdown>
               </div>
             );
@@ -66,17 +73,24 @@ function MessageRow({ message }: { message: UIMessage }) {
           if (typeof part.type === "string" && part.type.startsWith("tool-")) {
             const toolName = part.type.slice("tool-".length);
             const output = part.output;
-            // Special-case generate_chart: render a chart inline
             if (toolName === "generate_chart" && output?.chart) {
               return (
-                <div key={i}>
-                  <ToolCallCard
-                    name={toolName}
-                    state={part.state}
-                    input={part.input}
-                    output={part.output}
-                  />
-                  <ChartRenderer spec={output.chart} />
+                <div key={i} className="space-y-2">
+                  <ToolCallCard name={toolName} state={part.state} input={part.input} output={part.output} />
+                  <div className="rounded-xl border border-border bg-card overflow-hidden">
+                    <div className="flex items-center justify-between px-3 py-2 border-b border-border">
+                      <span className="text-xs font-medium text-foreground">{output.chart.title || "Graphique"}</span>
+                      {onOpenArtifact && (
+                        <button
+                          onClick={() => onOpenArtifact({ kind: "chart", title: output.chart.title || "Graphique", spec: output.chart })}
+                          className="text-[11px] flex items-center gap-1 text-primary hover:underline"
+                        >
+                          <ExternalLink size={11} /> Ouvrir dans le panneau
+                        </button>
+                      )}
+                    </div>
+                    <div className="p-3"><ChartRenderer spec={output.chart} /></div>
+                  </div>
                 </div>
               );
             }
