@@ -100,7 +100,6 @@
   .prose-jack table { width: 100%; border-collapse: collapse; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.9rem; margin: 0.8em 0; }
   .prose-jack th, .prose-jack td { border-bottom: 1px solid hsl(var(--border)); padding: 0.55em 0.75em; text-align: left; }
   .prose-jack th { font-weight: 600; color: hsl(var(--muted-foreground)); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
-  }
 }
 
 /* Card styles */
