@@ -69,8 +69,8 @@ export default function ChatHub() {
       });
   }, [routeConvId]);
 
-  if (authLoading || !user) return null;
-  if (initialMessages === null || !accessToken) {
+  if (authLoading) return null;
+  if (initialMessages === null) {
     return (
       <div className="flex h-screen w-full bg-background">
         <JackSidebar refreshKey={refreshKey} />
@@ -86,7 +86,7 @@ export default function ChatHub() {
       key={routeConvId ?? "new"}
       routeConvId={routeConvId}
       initialMessages={initialMessages}
-      accessToken={accessToken}
+      accessToken={accessToken ?? ""}
       refreshKey={refreshKey}
       onNewConversation={() => setRefreshKey((k) => k + 1)}
       artifact={artifact}
