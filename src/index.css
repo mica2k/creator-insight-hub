@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,35 +6,36 @@
 
 @layer base {
   :root {
-    --background: 0 0% 97%;
-    --foreground: 215 25% 15%;
+    /* Jack by StreamBox — cream + StreamBox blue (Claude-inspired) */
+    --background: 36 30% 95%;            /* warm cream #F7F4EE */
+    --foreground: 28 20% 12%;            /* soft black #1F1B16 */
 
-    --card: 0 0% 100%;
-    --card-foreground: 215 25% 15%;
+    --card: 36 33% 97%;                  /* off-white surface #FBF9F4 */
+    --card-foreground: 28 20% 12%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 215 25% 15%;
+    --popover: 36 33% 97%;
+    --popover-foreground: 28 20% 12%;
 
-    --primary: 207 90% 54%;
+    --primary: 207 90% 54%;              /* StreamBox blue #2196F3 */
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 20% 95%;
-    --secondary-foreground: 215 25% 15%;
+    --secondary: 36 25% 92%;
+    --secondary-foreground: 28 20% 12%;
 
-    --muted: 210 15% 92%;
-    --muted-foreground: 215 10% 45%;
+    --muted: 36 22% 90%;
+    --muted-foreground: 28 10% 42%;       /* taupe */
 
-    --accent: 210 20% 95%;
-    --accent-foreground: 215 25% 15%;
+    --accent: 18 50% 58%;                /* terracotta #C77B5C */
+    --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84% 60%;
+    --destructive: 0 70% 50%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 210 15% 90%;
-    --input: 210 15% 90%;
+    --border: 35 22% 85%;                /* sand */
+    --input: 35 22% 85%;
     --ring: 207 90% 54%;
 
-    --radius: 0.5rem;
+    --radius: 0.875rem;
 
     /* Platform colors */
     --instagram: 340 82% 54%;
@@ -47,18 +48,18 @@
     --decline: 0 84% 60%;
 
     /* Sidebar */
-    --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 215 10% 45%;
+    --sidebar-background: 36 28% 93%;
+    --sidebar-foreground: 28 15% 30%;
     --sidebar-primary: 207 90% 54%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 210 20% 96%;
-    --sidebar-accent-foreground: 215 25% 15%;
-    --sidebar-border: 210 15% 92%;
+    --sidebar-accent: 36 25% 88%;
+    --sidebar-accent-foreground: 28 20% 12%;
+    --sidebar-border: 35 22% 82%;
     --sidebar-ring: 207 90% 54%;
 
     /* Panel */
-    --panel: 0 0% 100%;
-    --panel-secondary: 210 20% 96%;
+    --panel: 36 33% 97%;
+    --panel-secondary: 36 25% 92%;
   }
 }
 
@@ -70,6 +71,35 @@
   body {
     @apply bg-background text-foreground;
     font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  .font-serif {
+    font-family: 'Source Serif 4', 'Iowan Old Style', Georgia, serif;
+    font-feature-settings: "kern", "liga";
+  }
+
+  /* Claude-like assistant prose */
+  .prose-jack {
+    font-family: 'Source Serif 4', 'Iowan Old Style', Georgia, serif;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: hsl(var(--foreground));
+  }
+  .prose-jack p { margin: 0.6em 0; }
+  .prose-jack h1, .prose-jack h2, .prose-jack h3 { font-weight: 600; letter-spacing: -0.01em; margin-top: 1.2em; }
+  .prose-jack h1 { font-size: 1.5rem; }
+  .prose-jack h2 { font-size: 1.25rem; }
+  .prose-jack h3 { font-size: 1.1rem; }
+  .prose-jack strong { font-weight: 600; color: hsl(var(--foreground)); }
+  .prose-jack a { color: hsl(var(--primary)); text-decoration: underline; text-underline-offset: 3px; }
+  .prose-jack ul, .prose-jack ol { padding-left: 1.4em; margin: 0.6em 0; }
+  .prose-jack li { margin: 0.25em 0; }
+  .prose-jack code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; background: hsl(var(--muted)); padding: 0.1em 0.35em; border-radius: 4px; }
+  .prose-jack pre { background: hsl(var(--muted)); padding: 0.9em 1em; border-radius: 8px; overflow-x: auto; font-size: 0.9em; }
+  .prose-jack table { width: 100%; border-collapse: collapse; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.9rem; margin: 0.8em 0; }
+  .prose-jack th, .prose-jack td { border-bottom: 1px solid hsl(var(--border)); padding: 0.55em 0.75em; text-align: left; }
+  .prose-jack th { font-weight: 600; color: hsl(var(--muted-foreground)); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
   }
 }
 
