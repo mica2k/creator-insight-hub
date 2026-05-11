@@ -18,7 +18,6 @@ const SUGGESTIONS = [
 
 export default function ChatHub() {
   const { user, loading: authLoading } = useAuth();
-  const navigate = useNavigate();
   const { id: routeConvId } = useParams();
   const [refreshKey, setRefreshKey] = useState(0);
   const [initialMessages, setInitialMessages] = useState<UIMessage[] | null>(null);
@@ -54,8 +53,45 @@ export default function ChatHub() {
       });
   }, [routeConvId]);
 
+  if (authLoading || !user) return null;
+  if (initialMessages === null || !accessToken) {
+    return (
+      <div className="flex h-screen w-full bg-background">
+        <ConversationSidebar refreshKey={refreshKey} />
+        <main className="flex-1 flex items-center justify-center">
+          <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+        </main>
+      </div>
+    );
+  }
+
+  return (
+    <ChatSurface
+      key={routeConvId ?? "new"}
+      routeConvId={routeConvId}
+      initialMessages={initialMessages}
+      accessToken={accessToken}
+      refreshKey={refreshKey}
+      onNewConversation={() => setRefreshKey((k) => k + 1)}
+    />
+  );
+}
+
+function ChatSurface({
+  routeConvId,
+  initialMessages,
+  accessToken,
+  refreshKey,
+  onNewConversation,
+}: {
+  routeConvId?: string;
+  initialMessages: UIMessage[];
+  accessToken: string;
+  refreshKey: number;
+  onNewConversation: () => void;
+}) {
+  const navigate = useNavigate();
   const transport = useMemo(() => {
-    if (!accessToken) return null;
     const url = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/ai-agent`;
     return new DefaultChatTransport({
       api: url,
@@ -67,14 +103,12 @@ export default function ChatHub() {
     });
   }, [accessToken, routeConvId]);
 
-  const chatId = routeConvId ?? "new";
   const { messages, sendMessage, status, stop } = useChat({
-    id: chatId,
-    messages: initialMessages ?? [],
-    transport: transport ?? undefined,
+    id: routeConvId ?? "new",
+    messages: initialMessages,
+    transport,
   });
 
-  // After first response on a fresh chat, fetch the new conversation id and update URL
   const lastConvCheckRef = useRef(false);
   useEffect(() => {
     if (status !== "ready" || routeConvId || messages.length === 0 || lastConvCheckRef.current) return;
@@ -87,23 +121,11 @@ export default function ChatHub() {
         .limit(1);
       const newId = data?.[0]?.id;
       if (newId) {
-        setRefreshKey((k) => k + 1);
+        onNewConversation();
         navigate(`/c/${newId}`, { replace: true });
       }
     })();
-  }, [status, routeConvId, messages.length, navigate]);
-
-  if (authLoading || !user) return null;
-  if (initialMessages === null) {
-    return (
-      <div className="flex h-screen w-full bg-background">
-        <ConversationSidebar refreshKey={refreshKey} />
-        <main className="flex-1 flex items-center justify-center">
-          <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
-        </main>
-      </div>
-    );
-  }
+  }, [status, routeConvId, messages.length, navigate, onNewConversation]);
 
   const showHero = !routeConvId && messages.length === 0;
 
