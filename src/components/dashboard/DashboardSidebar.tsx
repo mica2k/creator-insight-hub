@@ -1,9 +1,7 @@
-import { Home, User, BarChart3, Settings, ChevronLeft, ChevronRight, LogOut, Sparkles, Inbox, Ear, PieChart, DollarSign, Target, FileText, Calendar, Building2, ShieldCheck } from 'lucide-react';
+import { Home, ChevronLeft, ChevronRight, Sparkles, Inbox, Ear, PieChart, DollarSign, Target, FileText } from 'lucide-react';
 import { NavLink } from '@/components/NavLink';
 import { useState } from 'react';
-import { useAuth } from '@/hooks/useAuth';
 import { useIsMobile } from '@/hooks/use-mobile';
-import { useUserRole } from '@/hooks/useUserRole';
 
 const baseItems = [
   { title: 'Dashboard', url: '/dashboard', icon: Home },
@@ -14,13 +12,6 @@ const baseItems = [
   { title: 'Inbox', url: '/inbox', icon: Inbox },
   { title: 'Listening', url: '/listening', icon: Ear },
   { title: 'Tendances IA', url: '/trends', icon: Sparkles },
-  { title: 'Rendez-vous', url: '/booking', icon: Calendar },
-  { title: 'Paramètres', url: '/settings', icon: Settings },
-];
-
-const adminItems = [
-  { title: 'Marques', url: '/admin/clients', icon: Building2 },
-  { title: 'RDV (admin)', url: '/admin/calendar', icon: ShieldCheck },
 ];
 
 interface DashboardSidebarProps {
@@ -30,10 +21,8 @@ interface DashboardSidebarProps {
 
 export function DashboardSidebar({ mobileOpen = false, onCloseMobile }: DashboardSidebarProps) {
   const [collapsed, setCollapsed] = useState(false);
-  const { signOut } = useAuth();
   const isMobile = useIsMobile();
-  const { isAdmin } = useUserRole();
-  const navItems = isAdmin ? [...baseItems, ...adminItems] : baseItems;
+  const navItems = baseItems;
 
   // On mobile, render as overlay drawer
   if (isMobile) {
@@ -78,15 +67,6 @@ export function DashboardSidebar({ mobileOpen = false, onCloseMobile }: Dashboar
               </NavLink>
             ))}
           </nav>
-          <div className="border-t border-sidebar-border p-2">
-            <button
-              onClick={signOut}
-              className="flex items-center gap-3 w-full px-3 py-2 text-sm text-sidebar-foreground hover:bg-sidebar-accent hover:text-destructive rounded transition-colors"
-            >
-              <LogOut size={16} />
-              <span>Déconnexion</span>
-            </button>
-          </div>
         </aside>
       </>
     );
@@ -133,16 +113,6 @@ export function DashboardSidebar({ mobileOpen = false, onCloseMobile }: Dashboar
           </NavLink>
         ))}
       </nav>
-
-      <div className="border-t border-sidebar-border p-2">
-        <button
-          onClick={signOut}
-          className={`flex items-center gap-3 w-full px-3 py-2 text-sm text-sidebar-foreground hover:bg-sidebar-accent hover:text-destructive rounded transition-colors ${collapsed ? 'justify-center px-0' : ''}`}
-        >
-          <LogOut size={16} />
-          {!collapsed && <span>Déconnexion</span>}
-        </button>
-      </div>
     </aside>
   );
 }
