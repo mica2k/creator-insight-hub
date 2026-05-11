@@ -1,64 +1,131 @@
-## Plan
+## Vision
 
-### 1. Landing page publique (`/`) — inspirée streambox.be
-Nouvelle route racine avec sections animées au scroll (IntersectionObserver + animations Tailwind existantes : `fade-in`, `scale-in`).
-- Hero plein écran : logo StreamBox, headline accrocheuse, sous-titre, CTA "Se connecter" / "Créer un compte"
-- Section "Une plateforme. Tout votre écosystème social." (3-4 features avec icônes)
-- Section "Comment ça marche" (3 étapes : Inscription → Clé d'accès → Dashboard)
-- Section "Pour les agences & marques"
-- Section témoignages / chiffres clés
-- Footer avec liens
-- Tout réutilise les tokens HSL existants (StreamBox blue #2196F3, Plus Jakarta Sans)
-- Le dashboard actuel `AgencyOverview` est déplacé vers `/dashboard`
+Transformer StreamBox en **agent IA conversationnel** dédié aux agences vidéo et marques. Au lieu d'un dashboard rigide, l'utilisateur parle à un agent qui analyse ses comptes sociaux, ses créateurs, ses campagnes vidéo et génère graphiques, rapports et insights à la demande. Le dashboard existant devient un panneau secondaire ("Vues sauvegardées") accessible depuis le chat.
 
-### 2. Refonte du flux d'authentification & accès
-- Landing `/` est publique
-- `/login` reste, mais après connexion → redirection vers `/dashboard`
-- Nouveau composant `RequireAccess` qui vérifie si l'utilisateur a soit le rôle `admin` soit une `client_key` validée. Sinon il est redirigé vers `/unlock`
-- Nouvelle page `/unlock` : champ pour entrer la clé d'accès fournie par l'admin → si valide, accès débloqué
-- Un user sans clé voit un dashboard vide + message "Entrez votre clé d'accès"
+## Nouvelle architecture UX
 
-### 3. Système de rôles + clés (backend)
-Migration Supabase :
-- Enum `app_role` : `admin`, `user`
-- Table `user_roles` (user_id, role) avec RLS + fonction `has_role()` SECURITY DEFINER
-- Table `clients` (brands gérées par l'agence) : nom, logo, secteur, archived
-- Table `access_keys` : code UNIQUE, client_id, created_by (admin), used_by (user nullable), used_at, expires_at, status
-- Table `user_clients` : lien user_id ↔ client_id (créé automatiquement quand une clé est utilisée)
-- Table `appointments` : user_id, admin_id, scheduled_at, duration_min, status, google_event_id, notes
-- RLS partout : users voient uniquement leurs clients ; admins voient tout via `has_role(uid,'admin')`
-- Trigger : à la 1ère inscription, créer profile + rôle `user` par défaut
+### Écran principal après login : `/` (Hub IA)
+- Grosse barre de chat centrée style Perplexity, avec suggestions de prompts contextuels :
+  - "Compare les perfs de mes créateurs sur YouTube ce mois"
+  - "Quels sont mes 3 reels Instagram les plus engageants ?"
+  - "Génère un rapport client pour [marque]"
+  - "Idées de contenu vidéo pour [marque] basées sur les tendances"
+- Sélecteur de marque/contexte en haut (toutes mes marques / une marque spécifique)
+- Historique des conversations dans une sidebar gauche fine et rétractable
+- Cartes "Insights du jour" générées automatiquement sous la barre
 
-### 4. Espace admin
-Routes protégées par `has_role(uid,'admin')` :
-- `/admin/clients` : liste de toutes les marques en cards (logo + KPIs résumés), bouton "Ajouter une marque"
-- `/admin/clients/:id` : détail d'une marque avec onglets (Vue d'ensemble, Données analytics, Clés d'accès, Membres)
-- Dans l'onglet Clés : bouton "Générer une clé" → crée un code unique copiable, table des clés actives/utilisées
-- `/admin/calendar` : vue calendrier des RDV à venir, badge ⚠️ rouge si RDV pris à moins de 48h
-- Sidebar adaptative : montre les liens admin uniquement si `has_role`
+### Réponses de l'agent
+L'agent répond en **streaming markdown** + composants riches inline :
+- Tableaux de créateurs/posts cliquables
+- Mini graphiques (Recharts) générés depuis la donnée
+- Cartes KPI
+- Suggestions d'actions ("Programmer ce post", "Exporter en PDF")
+- Boutons d'action ("Voir le détail", "Ouvrir dans dashboard")
 
-### 5. Calendrier de prise de RDV
-Côté utilisateur :
-- Page `/booking` : sélection date/heure (Calendar shadcn), créneaux dispos par jour, validation min 48h à l'avance (sinon erreur), formulaire (sujet, notes)
-- À la confirmation : insertion dans `appointments` + appel edge function `create-calendar-event`
+### Panneaux secondaires (accessibles depuis le chat ou la sidebar)
+- **Dashboards** : vues sauvegardées (l'ancien `/dashboard` devient `/views`)
+- **Contenu** : Inbox, Listening, Posts
+- **Marques** (admin) : gestion clients
+- **Rendez-vous** : booking calendar
+- **Paramètres**
 
-Côté admin :
-- Voit tous les RDV, peut accepter/refuser, badge "moins de 48h" mis en évidence
+### Deux profils utilisateur
+- **Agence (admin)** : voit toutes les marques, peut switcher de contexte, gérer les clients, inviter
+- **Marque (client)** : voit uniquement ses propres données, agent IA scopé à sa marque
 
-### 6. Intégration Google Calendar (admin)
-- Connecteur Google Calendar via `standard_connectors--connect`
-- Edge function `create-calendar-event` : reçoit le RDV, appelle le gateway Google Calendar pour créer l'événement dans le calendrier de l'admin (compte connecté), retourne `google_event_id`
-- Edge function `cancel-calendar-event` pour annulation
-- Le calendrier connecté est celui de l'admin (compte agence) — c'est exactement ce qui est demandé
+## Fix du bug de sécurité actuel
 
-### 7. Détails techniques
-- Nouvelles pages : `LandingPage.tsx`, `UnlockPage.tsx`, `BookingPage.tsx`, `admin/ClientsPage.tsx`, `admin/ClientDetailPage.tsx`, `admin/AdminCalendarPage.tsx`
-- `AppRoutes` réorganisé : `/` public, `/login`, `/unlock`, `/booking`, `/dashboard/*` (user), `/admin/*` (admin only)
-- Hook `useUserRole()` qui lit `user_roles` ; hook `useUserClients()` qui lit les marques accessibles
-- Sidebar et data des pages existantes filtrent désormais par les `client_id` accessibles à l'utilisateur (vide si aucune clé)
-- Garder les pages existantes (Analytics, ROI, Benchmark, etc.) — elles afficheront simplement les données filtrées par client
+Le problème actuel : l'écran `/unlock` est encore dans le flux et bloque les utilisateurs, le rôle admin ne se propage pas correctement, et `useUserRole` peut renvoyer un état incohérent pendant le chargement.
 
-### Ordre d'exécution
-1. Migration DB (rôles, clients, clés, RDV) — approbation requise
-2. Connecteur Google Calendar — approbation requise
-3. Code : landing → auth flow → admin → booking → edge functions
+Corrections :
+1. Supprimer complètement la page `/unlock` et toute notion de "clé d'accès" côté UX (les tables restent en base mais ne sont plus exposées)
+2. Simplifier `useUserRole` : un seul hook qui renvoie `{ role: 'admin' | 'user' | null, loading }` basé sur `user_roles`
+3. Après login → redirect vers `/` (Hub IA) systématiquement, jamais `/unlock`
+4. Les routes admin sont protégées par `<RequireAdmin>` mais ne redirigent plus en boucle
+5. Pour les marques clientes : si aucun `user_clients` lié, l'agent affiche un message accueillant "Demandez à votre agence de vous associer une marque" — pas de blocage
+
+## Backend (réutilise l'existant + ajouts)
+
+Tables conservées : `clients`, `user_clients`, `user_roles`, `appointments`, `profiles`.
+Tables retirées de l'UX : `access_keys` (gardée en DB, plus utilisée).
+
+Nouvelles tables :
+- `conversations` : id, user_id, client_id (nullable, pour scoper à une marque), title, created_at
+- `messages` : id, conversation_id, role ('user'|'assistant'|'tool'), parts (jsonb), created_at
+
+RLS : chaque user voit ses propres conversations ; admins voient tout.
+
+## Edge function : `ai-agent`
+
+Une edge function unique qui :
+- Reçoit `{ messages, conversation_id, client_id }`
+- Utilise Vercel AI SDK + Lovable AI Gateway (`google/gemini-3-flash-preview` par défaut)
+- System prompt : "Tu es l'assistant IA d'une agence vidéo / marque. Tu analyses des données sociales (YouTube, Instagram, Facebook) et tu réponds avec insights, tableaux et graphiques."
+- Tools définis (AI SDK `tool()`) :
+  - `getCreators(clientId)` — liste les créateurs d'une marque
+  - `getCreatorStats(creatorId, period)` — stats détaillées
+  - `getTopPosts(clientId, platform, limit)` — meilleurs posts
+  - `comparePeriods(clientId, period1, period2)` — comparaison
+  - `generateChart(type, data)` — renvoie une spec de graphique à afficher
+  - `searchTrends(topic)` — tendances vidéo (réutilise `ai-trends` existant)
+  - `generateClientReport(clientId, period)` — résumé exécutif
+- Streaming via `streamText` + `toUIMessageStreamResponse`
+- Persistance via `onFinish` → écrit messages en DB
+- Scoping strict : si user n'est pas admin, force `client_id` à un de ses `user_clients`
+
+## Frontend nouveau
+
+### Composants principaux
+- `src/pages/ChatHub.tsx` — la nouvelle page racine après login
+- `src/components/chat/ChatComposer.tsx` — barre de saisie (PromptInput AI Elements pattern)
+- `src/components/chat/MessageList.tsx` — rendu `message.parts` avec markdown
+- `src/components/chat/ToolCallCard.tsx` — affichage des appels d'outil (accordion input/output)
+- `src/components/chat/ChartRenderer.tsx` — rend les graphiques Recharts depuis spec JSON
+- `src/components/chat/SuggestedPrompts.tsx` — chips de prompts contextuels
+- `src/components/chat/ConversationSidebar.tsx` — historique conversations
+- `src/components/ContextSwitcher.tsx` — sélecteur de marque actif
+- `src/hooks/useChat.ts` — wrapper autour de `@ai-sdk/react` `useChat`
+
+### Routing révisé
+```
+/              → ChatHub (public landing si non loggé, hub IA si loggé)
+/login         → LoginPage
+/c/:id         → ChatHub avec une conversation spécifique
+/views         → AgencyOverview (ancien dashboard, devient secondaire)
+/views/analytics, /views/roi, etc. → routes dashboard regroupées
+/inbox, /listening, /booking, /settings → conservées
+/admin/clients, /admin/calendar → conservées (admin only)
+```
+
+Sidebar repensée : Chat (primaire), Dashboards, Contenu, Marques (admin), RDV, Paramètres.
+
+## Identité visuelle (conserve la mémoire StreamBox)
+- Fond blanc, accent StreamBox blue `#2196F3`, Plus Jakarta Sans
+- Hub IA : centrage type Perplexity, beaucoup d'air autour de la barre, dégradé subtil bleu en arrière-plan
+- Bulles de chat : user à droite avec fond `secondary`, assistant à gauche pleine largeur sans bulle (style ChatGPT)
+- Tool cards : bordure fine, accent bleu sur l'icône, accordion shadcn
+
+## Détails techniques
+
+- Utiliser `@ai-sdk/react` (`useChat` + `DefaultChatTransport`) côté client, pointant vers l'edge function
+- Persistance des messages côté serveur via `onFinish` dans l'edge function (jamais côté client)
+- Les IDs de messages générés par Postgres (UUID), pas les IDs `msg_...` de l'AI SDK
+- Streaming : afficher loader optimiste pendant `status === 'submitted'`, puis tokens dès `streaming`
+- Graphiques : l'agent renvoie une spec JSON `{ type: 'bar'|'line'|'pie', data, dataKey }` que `ChartRenderer` transforme en composant Recharts
+- Migration nouvelle pour `conversations` + `messages` avec RLS strict
+- L'edge function utilise un client Supabase user-context (RLS) pour les lectures de données + service-role uniquement pour écrire les messages
+
+## Ordre d'exécution
+
+1. Migration DB : `conversations` + `messages` + RLS (validation requise)
+2. Suppression UX du flux `/unlock` + simplification `useUserRole` (fix sécurité)
+3. Edge function `ai-agent` avec tools de base (getCreators, getTopPosts, generateChart)
+4. Composants chat (ChatComposer, MessageList, ChartRenderer, ToolCallCard)
+5. Nouvelle `ChatHub` + routing + sidebar repensée
+6. Suggestions de prompts + historique + ContextSwitcher
+7. Itérations sur les tools (rapports, comparaisons, tendances)
+
+## Hors scope de cette première itération
+- Génération d'images / vidéos par l'agent (peut s'ajouter plus tard via Lovable AI image gen)
+- Connexion réelle aux APIs Meta/YouTube (les tools renvoient pour l'instant des données depuis nos tables — plus tard on branche les vraies API)
+- Mode vocal
