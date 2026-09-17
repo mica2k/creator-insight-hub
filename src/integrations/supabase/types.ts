@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.1"
+    PostgrestVersion: "14.5"
   }
   public: {
     Tables: {
@@ -321,6 +321,44 @@ export type Database = {
           },
         ]
       }
+      oauth_states: {
+        Row: {
+          client_id: string | null
+          created_at: string
+          expires_at: string
+          provider: string
+          redirect_to: string | null
+          state: string
+          user_id: string
+        }
+        Insert: {
+          client_id?: string | null
+          created_at?: string
+          expires_at?: string
+          provider: string
+          redirect_to?: string | null
+          state: string
+          user_id: string
+        }
+        Update: {
+          client_id?: string | null
+          created_at?: string
+          expires_at?: string
+          provider?: string
+          redirect_to?: string | null
+          state?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "oauth_states_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -400,9 +438,11 @@ export type Database = {
           access_token: string | null
           account_id: string | null
           account_name: string | null
+          client_id: string | null
           created_at: string
           expires_at: string | null
           id: string
+          last_synced_at: string | null
           metadata: Json
           provider: string
           refresh_token: string | null
@@ -414,9 +454,11 @@ export type Database = {
           access_token?: string | null
           account_id?: string | null
           account_name?: string | null
+          client_id?: string | null
           created_at?: string
           expires_at?: string | null
           id?: string
+          last_synced_at?: string | null
           metadata?: Json
           provider: string
           refresh_token?: string | null
@@ -428,9 +470,11 @@ export type Database = {
           access_token?: string | null
           account_id?: string | null
           account_name?: string | null
+          client_id?: string | null
           created_at?: string
           expires_at?: string | null
           id?: string
+          last_synced_at?: string | null
           metadata?: Json
           provider?: string
           refresh_token?: string | null
@@ -438,7 +482,15 @@ export type Database = {
           updated_at?: string
           user_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "social_connections_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       user_clients: {
         Row: {
