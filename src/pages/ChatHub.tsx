@@ -21,6 +21,9 @@ const SUGGESTIONS = [
 ];
 
 const HOME_WIDGETS = [
+  { to: "/portal", icon: BarChart3, label: "Statistiques", desc: "Performances de votre marque" },
+  { to: "/portal/content", icon: FileText, label: "Contenus", desc: "Bibliothèque de vos vidéos" },
+  { to: "/portal/reports", icon: FileText, label: "Rapports", desc: "Rapports StreamBox" },
   { to: "/connections", icon: PlugZap, label: "Connexions sociales", desc: "YouTube, Instagram, Facebook, TikTok" },
   { to: "/views", icon: LayoutDashboard, label: "Vues & Dashboards", desc: "Vue d'ensemble agence" },
   { to: "/analytics", icon: BarChart3, label: "Analytics", desc: "Performances détaillées" },
