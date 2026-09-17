@@ -16,26 +16,38 @@ import RoiPage from "./pages/RoiPage";
 import BenchmarkPage from "./pages/BenchmarkPage";
 import ChatHub from "./pages/ChatHub";
 import ConnectionsPage from "./pages/ConnectionsPage";
+import LoginPage from "./pages/LoginPage";
+import PortalOverview from "./pages/portal/PortalOverview";
+import PortalContent from "./pages/portal/PortalContent";
+import PortalReports from "./pages/portal/PortalReports";
+import { ProtectedRoute } from "./components/ProtectedRoute";
 
 const queryClient = new QueryClient();
 
+const P = ({ children }: { children: React.ReactNode }) => (
+  <ProtectedRoute>{children}</ProtectedRoute>
+);
+
 const AppRoutes = () => (
   <Routes>
-    <Route path="/" element={<ChatHub />} />
-    <Route path="/c/:id" element={<ChatHub />} />
-    <Route path="/login" element={<Navigate to="/" replace />} />
+    <Route path="/login" element={<LoginPage />} />
+    <Route path="/" element={<P><ChatHub /></P>} />
+    <Route path="/c/:id" element={<P><ChatHub /></P>} />
+    <Route path="/portal" element={<P><PortalOverview /></P>} />
+    <Route path="/portal/content" element={<P><PortalContent /></P>} />
+    <Route path="/portal/reports" element={<P><PortalReports /></P>} />
     <Route path="/dashboard" element={<Navigate to="/views" replace />} />
-    <Route path="/views" element={<AgencyOverview />} />
-    <Route path="/creator/:id" element={<CreatorProfile />} />
-    <Route path="/comparison" element={<PlatformComparison />} />
-    <Route path="/inbox" element={<InboxPage />} />
-    <Route path="/listening" element={<SocialListeningPage />} />
-    <Route path="/analytics" element={<AnalyticsPage />} />
-    <Route path="/roi" element={<RoiPage />} />
-    <Route path="/benchmark" element={<BenchmarkPage />} />
-    <Route path="/reporting" element={<ReportingPage />} />
-    <Route path="/trends" element={<TrendsPage />} />
-    <Route path="/connections" element={<ConnectionsPage />} />
+    <Route path="/views" element={<P><AgencyOverview /></P>} />
+    <Route path="/creator/:id" element={<P><CreatorProfile /></P>} />
+    <Route path="/comparison" element={<P><PlatformComparison /></P>} />
+    <Route path="/inbox" element={<P><InboxPage /></P>} />
+    <Route path="/listening" element={<P><SocialListeningPage /></P>} />
+    <Route path="/analytics" element={<P><AnalyticsPage /></P>} />
+    <Route path="/roi" element={<P><RoiPage /></P>} />
+    <Route path="/benchmark" element={<P><BenchmarkPage /></P>} />
+    <Route path="/reporting" element={<P><PortalReports /></P>} />
+    <Route path="/trends" element={<P><TrendsPage /></P>} />
+    <Route path="/connections" element={<P><ConnectionsPage /></P>} />
     <Route path="/settings" element={<Navigate to="/connections" replace />} />
     <Route path="*" element={<NotFound />} />
   </Routes>

@@ -114,6 +114,21 @@ export function JackSidebar({ refreshKey = 0 }: { refreshKey?: number }) {
           )}
         </div>
 
+        <div className="mt-5 space-y-0.5">
+          <div className="px-2 text-[11px] font-semibold text-muted-foreground uppercase tracking-[0.1em] mb-1.5">
+            Portail client
+          </div>
+          <SideLink to="/portal" icon={BarChart3} active={pathname === "/portal"}>
+            Statistiques
+          </SideLink>
+          <SideLink to="/portal/content" icon={FileText} active={pathname === "/portal/content"}>
+            Contenus
+          </SideLink>
+          <SideLink to="/portal/reports" icon={FileText} active={pathname === "/portal/reports"}>
+            Rapports
+          </SideLink>
+        </div>
+
         <div className="mt-5 mb-3">
           <SideLink to="/connections" icon={PlugZap} active={pathname === "/connections"}>
             Connexions sociales
