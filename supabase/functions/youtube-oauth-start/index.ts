@@ -14,9 +14,13 @@ Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
 
   try {
+    const redirectUri = `${SUPABASE_URL}/functions/v1/youtube-oauth-callback`;
     const clientId = Deno.env.get('GOOGLE_CLIENT_ID');
     if (!clientId) {
-      return json({ error: 'GOOGLE_CLIENT_ID manquant' }, 500);
+      return json(
+        { error: "Identifiants Google non configurés. Ajoutez d'abord votre ID client.", redirectUri },
+        200,
+      );
     }
 
     const authHeader = req.headers.get('Authorization') ?? '';
