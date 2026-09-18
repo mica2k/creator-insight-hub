@@ -35,6 +35,7 @@ export default function LoginPage() {
 
   const [mode, setMode] = useState<Mode>("signin");
   const [fullName, setFullName] = useState("");
+  const [accessCode, setAccessCode] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPw, setShowPw] = useState(false);
