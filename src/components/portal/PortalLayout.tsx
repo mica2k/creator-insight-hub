@@ -106,18 +106,6 @@ export function PortalLayout({
 
       <div className="px-3 mt-5 flex-1 overflow-y-auto">{nav}</div>
 
-      {isAdmin && (
-        <div className="px-3 pb-2">
-          <Link
-            to="/admin/brands"
-            onClick={() => setMobileOpen(false)}
-            className="flex items-center gap-2 rounded-xl bg-[hsl(var(--admin-sidebar))] px-3 py-2 text-[13px] font-medium text-white hover:opacity-90 transition-opacity"
-          >
-            <ShieldCheck size={15} className="text-primary" />
-            Console admin
-          </Link>
-        </div>
-      )}
 
       <div className="border-t border-sidebar-border p-3">
         <div className="text-[11px] text-muted-foreground truncate mb-2 px-1">{user?.email}</div>
