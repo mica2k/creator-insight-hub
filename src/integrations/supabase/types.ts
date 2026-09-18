@@ -133,6 +133,72 @@ export type Database = {
         }
         Relationships: []
       }
+      clips: {
+        Row: {
+          client_id: string
+          comments: number
+          created_at: string
+          episode_id: string | null
+          id: string
+          likes: number
+          platform: string
+          published_at: string | null
+          status: string
+          thumbnail_url: string | null
+          title: string
+          updated_at: string
+          url: string | null
+          views: number
+        }
+        Insert: {
+          client_id: string
+          comments?: number
+          created_at?: string
+          episode_id?: string | null
+          id?: string
+          likes?: number
+          platform?: string
+          published_at?: string | null
+          status?: string
+          thumbnail_url?: string | null
+          title: string
+          updated_at?: string
+          url?: string | null
+          views?: number
+        }
+        Update: {
+          client_id?: string
+          comments?: number
+          created_at?: string
+          episode_id?: string | null
+          id?: string
+          likes?: number
+          platform?: string
+          published_at?: string | null
+          status?: string
+          thumbnail_url?: string | null
+          title?: string
+          updated_at?: string
+          url?: string | null
+          views?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "clips_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "clips_episode_id_fkey"
+            columns: ["episode_id"]
+            isOneToOne: false
+            referencedRelation: "episodes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       content_items: {
         Row: {
           client_id: string
@@ -232,6 +298,194 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "conversations_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      episode_metrics: {
+        Row: {
+          client_id: string
+          created_at: string
+          episode_id: string | null
+          id: string
+          listens: number
+          metric_date: string
+          platform: string
+          unique_listeners: number
+          updated_at: string
+        }
+        Insert: {
+          client_id: string
+          created_at?: string
+          episode_id?: string | null
+          id?: string
+          listens?: number
+          metric_date: string
+          platform?: string
+          unique_listeners?: number
+          updated_at?: string
+        }
+        Update: {
+          client_id?: string
+          created_at?: string
+          episode_id?: string | null
+          id?: string
+          listens?: number
+          metric_date?: string
+          platform?: string
+          unique_listeners?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "episode_metrics_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "episode_metrics_episode_id_fkey"
+            columns: ["episode_id"]
+            isOneToOne: false
+            referencedRelation: "episodes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      episodes: {
+        Row: {
+          audio_url: string | null
+          client_id: string
+          created_at: string
+          description: string | null
+          duration_sec: number | null
+          episode_number: number | null
+          external_id: string | null
+          guest_id: string | null
+          id: string
+          image_url: string | null
+          listens: number
+          page_url: string | null
+          published_at: string | null
+          season: number | null
+          source: string
+          status: string
+          tags: string[]
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          audio_url?: string | null
+          client_id: string
+          created_at?: string
+          description?: string | null
+          duration_sec?: number | null
+          episode_number?: number | null
+          external_id?: string | null
+          guest_id?: string | null
+          id?: string
+          image_url?: string | null
+          listens?: number
+          page_url?: string | null
+          published_at?: string | null
+          season?: number | null
+          source?: string
+          status?: string
+          tags?: string[]
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          audio_url?: string | null
+          client_id?: string
+          created_at?: string
+          description?: string | null
+          duration_sec?: number | null
+          episode_number?: number | null
+          external_id?: string | null
+          guest_id?: string | null
+          id?: string
+          image_url?: string | null
+          listens?: number
+          page_url?: string | null
+          published_at?: string | null
+          season?: number | null
+          source?: string
+          status?: string
+          tags?: string[]
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "episodes_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "episodes_guest_id_fkey"
+            columns: ["guest_id"]
+            isOneToOne: false
+            referencedRelation: "guests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      guests: {
+        Row: {
+          avatar_url: string | null
+          client_id: string
+          company: string | null
+          created_at: string
+          email: string | null
+          id: string
+          linkedin_url: string | null
+          name: string
+          notes: string | null
+          role_title: string | null
+          scheduled_at: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          client_id: string
+          company?: string | null
+          created_at?: string
+          email?: string | null
+          id?: string
+          linkedin_url?: string | null
+          name: string
+          notes?: string | null
+          role_title?: string | null
+          scheduled_at?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          avatar_url?: string | null
+          client_id?: string
+          company?: string | null
+          created_at?: string
+          email?: string | null
+          id?: string
+          linkedin_url?: string | null
+          name?: string
+          notes?: string | null
+          role_title?: string | null
+          scheduled_at?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "guests_client_id_fkey"
             columns: ["client_id"]
             isOneToOne: false
             referencedRelation: "clients"
