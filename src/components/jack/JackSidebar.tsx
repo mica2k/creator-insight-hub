@@ -136,9 +136,14 @@ export function JackSidebar({ refreshKey = 0 }: { refreshKey?: number }) {
             Connexions sociales
           </SideLink>
           {isAdmin && (
-            <SideLink to="/admin/brands" icon={Building2} active={pathname === "/admin/brands"}>
-              Marques (admin)
-            </SideLink>
+            <>
+              <SideLink to="/admin/brands" icon={Building2} active={pathname === "/admin/brands"}>
+                Marques (admin)
+              </SideLink>
+              <SideLink to="/admin/accounts" icon={Users} active={pathname.startsWith("/admin/accounts")}>
+                Comptes clients (admin)
+              </SideLink>
+            </>
           )}
         </div>
       </div>

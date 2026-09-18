@@ -36,7 +36,11 @@ export function PortalLayout({
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const links = isAdmin
-    ? [...LINKS, { to: "/admin/brands", icon: Building2, label: "Marques (admin)" }]
+    ? [
+        ...LINKS,
+        { to: "/admin/brands", icon: Building2, label: "Marques (admin)" },
+        { to: "/admin/accounts", icon: Users, label: "Comptes clients (admin)" },
+      ]
     : LINKS;
 
   const nav = (
