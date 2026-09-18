@@ -40,6 +40,15 @@ export default function ActivatePage() {
     navigate("/portal", { replace: true });
   };
 
+  if (authLoading) {
+    return (
+      <div className="h-screen w-full flex items-center justify-center bg-background">
+        <div className="w-6 h-6 border-2 border-foreground/30 border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
+  if (!user) return <Navigate to="/login" replace />;
+
   return (
     <div className="min-h-[100dvh] bg-background flex flex-col">
       <div className="flex-1 flex items-center justify-center px-5 py-10">
