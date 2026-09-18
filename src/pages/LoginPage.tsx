@@ -6,6 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { useAuth } from "@/hooks/useAuth";
 import { JackLogo } from "@/components/jack/JackLogo";
+import { PENDING_CODE_KEY } from "@/pages/ActivatePage";
 import { toast } from "sonner";
 
 type Mode = "signin" | "signup" | "forgot";
