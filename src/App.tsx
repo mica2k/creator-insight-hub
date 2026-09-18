@@ -17,6 +17,9 @@ import BenchmarkPage from "./pages/BenchmarkPage";
 import ChatHub from "./pages/ChatHub";
 import ConnectionsPage from "./pages/ConnectionsPage";
 import AdminBrandsPage from "./pages/AdminBrandsPage";
+import AdminAccountsPage from "./pages/AdminAccountsPage";
+import AdminAccountBrandsPage from "./pages/AdminAccountBrandsPage";
+import InvitePage from "./pages/InvitePage";
 import LoginPage from "./pages/LoginPage";
 import PortalOverview from "./pages/portal/PortalOverview";
 import PortalContent from "./pages/portal/PortalContent";
@@ -50,6 +53,9 @@ const AppRoutes = () => (
     <Route path="/trends" element={<P><TrendsPage /></P>} />
     <Route path="/connections" element={<P><ConnectionsPage /></P>} />
     <Route path="/admin/brands" element={<P><AdminBrandsPage /></P>} />
+    <Route path="/admin/accounts" element={<P><AdminAccountsPage /></P>} />
+    <Route path="/admin/accounts/:userId" element={<P><AdminAccountBrandsPage /></P>} />
+    <Route path="/invite/:token" element={<InvitePage />} />
     <Route path="/settings" element={<Navigate to="/connections" replace />} />
     <Route path="*" element={<NotFound />} />
   </Routes>
