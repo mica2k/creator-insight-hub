@@ -5,7 +5,7 @@ import { useAuth } from './useAuth';
 export function useUserRole() {
   const { user, loading: authLoading } = useAuth();
   const [isAdmin, setIsAdmin] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     if (authLoading) return;
