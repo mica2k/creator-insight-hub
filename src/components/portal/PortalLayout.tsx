@@ -39,13 +39,7 @@ export function PortalLayout({
   const [switcherOpen, setSwitcherOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const links = isAdmin
-    ? [
-        ...LINKS,
-        { to: "/admin/brands", icon: Building2, label: "Marques (admin)" },
-        { to: "/admin/accounts", icon: Users, label: "Comptes clients (admin)" },
-      ]
-    : LINKS;
+  const links = LINKS;
 
   const nav = (
     <nav className="space-y-0.5">
