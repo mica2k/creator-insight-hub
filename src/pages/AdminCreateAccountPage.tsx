@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowLeft, Copy, Loader2, UserPlus } from "lucide-react";
-import { DashboardLayout } from "@/components/dashboard/DashboardLayout";
+import { AdminLayout } from "@/components/admin/AdminLayout";
 import { supabase } from "@/integrations/supabase/client";
 import { useUserRole } from "@/hooks/useUserRole";
 import { toast } from "sonner";
@@ -77,24 +77,24 @@ export default function AdminCreateAccountPage() {
 
   if (roleLoading) {
     return (
-      <DashboardLayout>
+      <AdminLayout>
         <div className="p-8 flex items-center gap-2 text-sm text-muted-foreground">
           <Loader2 className="animate-spin" size={16} /> Chargement…
         </div>
-      </DashboardLayout>
+      </AdminLayout>
     );
   }
 
   if (!isAdmin) {
     return (
-      <DashboardLayout>
+      <AdminLayout>
         <div className="p-8 text-sm text-muted-foreground">Cette page est réservée aux administrateurs.</div>
-      </DashboardLayout>
+      </AdminLayout>
     );
   }
 
   return (
-    <DashboardLayout>
+    <AdminLayout>
       <div className="p-4 md:p-6 max-w-2xl space-y-6">
         <Link to="/admin/accounts" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
           <ArrowLeft size={15} /> Comptes clients
@@ -241,6 +241,6 @@ export default function AdminCreateAccountPage() {
           </form>
         )}
       </div>
-    </DashboardLayout>
+    </AdminLayout>
   );
 }

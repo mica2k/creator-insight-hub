@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Loader2, Plus, Pencil, Trash2, RefreshCw, Building2, PlugZap } from "lucide-react";
-import { DashboardLayout } from "@/components/dashboard/DashboardLayout";
+import { AdminLayout } from "@/components/admin/AdminLayout";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useUserRole } from "@/hooks/useUserRole";
@@ -128,29 +128,29 @@ export default function AdminBrandsPage() {
 
   if (roleLoading) {
     return (
-      <DashboardLayout>
+      <AdminLayout>
         <div className="flex justify-center py-20">
           <Loader2 className="w-5 h-5 animate-spin text-muted-foreground" />
         </div>
-      </DashboardLayout>
+      </AdminLayout>
     );
   }
 
   if (!isAdmin) {
     return (
-      <DashboardLayout>
+      <AdminLayout>
         <div className="max-w-xl mx-auto py-20 text-center">
           <h1 className="font-serif text-2xl font-medium text-foreground">Accès réservé</h1>
           <p className="text-sm text-muted-foreground mt-2">
             Cette page est réservée aux administrateurs de l'agence.
           </p>
         </div>
-      </DashboardLayout>
+      </AdminLayout>
     );
   }
 
   return (
-    <DashboardLayout>
+    <AdminLayout>
       <div className="max-w-4xl mx-auto py-4 md:py-8 px-2">
         <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -318,6 +318,6 @@ export default function AdminBrandsPage() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </DashboardLayout>
+    </AdminLayout>
   );
 }
