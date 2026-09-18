@@ -60,6 +60,10 @@
     /* Panel */
     --panel: 36 33% 97%;
     --panel-secondary: 36 25% 92%;
+
+    /* Admin console (dark, deliberately distinct from the client portal) */
+    --admin-sidebar: 222 34% 13%;
+    --admin-sidebar-foreground: 210 20% 92%;
   }
 }
 

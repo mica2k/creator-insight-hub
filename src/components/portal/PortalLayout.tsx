@@ -18,7 +18,6 @@ const LINKS = [
   { to: "/portal/social", icon: BarChart3, label: "Réseaux sociaux" },
   { to: "/portal/reports", icon: FileText, label: "Rapports" },
   { to: "/", icon: MessageSquare, label: "Jack — recherche IA" },
-  { to: "/connections", icon: PlugZap, label: "Connexions" },
 ];
 
 export function PortalLayout({
