@@ -1,7 +1,7 @@
 import { ReactNode, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
-  BarChart3, PlayCircle, FileText, MessageSquare, PlugZap, ChevronDown, LogOut, Menu, X, Check, Building2,
+  BarChart3, PlayCircle, FileText, MessageSquare, PlugZap, ChevronDown, LogOut, Menu, X, Check, Building2, Users,
 } from "lucide-react";
 import { JackLogo } from "@/components/jack/JackLogo";
 import { useAuth } from "@/hooks/useAuth";
@@ -36,7 +36,11 @@ export function PortalLayout({
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const links = isAdmin
-    ? [...LINKS, { to: "/admin/brands", icon: Building2, label: "Marques (admin)" }]
+    ? [
+        ...LINKS,
+        { to: "/admin/brands", icon: Building2, label: "Marques (admin)" },
+        { to: "/admin/accounts", icon: Users, label: "Comptes clients (admin)" },
+      ]
     : LINKS;
 
   const nav = (

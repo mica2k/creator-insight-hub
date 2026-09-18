@@ -4,7 +4,7 @@ import {
   Plus, MessageSquare, Trash2,
   ChevronDown, ChevronRight,
   LayoutDashboard, BarChart3, FileText, Wallet, Trophy, TrendingUp,
-  Inbox, Ear, PlugZap, Building2,
+  Inbox, Ear, PlugZap, Building2, Users,
 } from "lucide-react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
@@ -136,9 +136,14 @@ export function JackSidebar({ refreshKey = 0 }: { refreshKey?: number }) {
             Connexions sociales
           </SideLink>
           {isAdmin && (
-            <SideLink to="/admin/brands" icon={Building2} active={pathname === "/admin/brands"}>
-              Marques (admin)
-            </SideLink>
+            <>
+              <SideLink to="/admin/brands" icon={Building2} active={pathname === "/admin/brands"}>
+                Marques (admin)
+              </SideLink>
+              <SideLink to="/admin/accounts" icon={Users} active={pathname.startsWith("/admin/accounts")}>
+                Comptes clients (admin)
+              </SideLink>
+            </>
           )}
         </div>
       </div>
