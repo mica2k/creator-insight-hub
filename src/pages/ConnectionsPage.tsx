@@ -40,7 +40,7 @@ const PROVIDERS: {
     desc: "Posts, reels, audience et engagement via Instagram Graph API (Meta).",
     icon: Instagram,
     color: "text-[hsl(var(--instagram))]",
-    available: false,
+    available: true,
   },
   {
     id: "facebook",
@@ -89,17 +89,23 @@ export default function ConnectionsPage() {
   }, [activeClientId, brandId]);
 
   useEffect(() => {
-    const st = params.get("youtube");
-    if (!st) return;
-    if (st === "connected") toast.success("Chaîne YouTube connectée");
-    if (st === "error") toast.error("La connexion YouTube a échoué, réessayez.");
+    const yt = params.get("youtube");
+    const ig = params.get("instagram");
+    if (!yt && !ig) return;
+    if (yt === "connected") toast.success("Chaîne YouTube connectée");
+    if (yt === "error") toast.error("La connexion YouTube a échoué, réessayez.");
+    if (ig === "connected") toast.success("Compte Instagram connecté");
+    if (ig === "no_account")
+      toast.error("Aucun compte Instagram professionnel lié à vos pages Facebook.");
+    if (ig === "error") toast.error("La connexion Instagram a échoué, réessayez.");
     params.delete("youtube");
+    params.delete("instagram");
     setParams(params, { replace: true });
     load();
   }, [params, setParams]);
 
   const handleConnect = async (provider: Provider) => {
-    if (provider !== "youtube") {
+    if (provider !== "youtube" && provider !== "instagram") {
       toast.info("Bientôt disponible.");
       return;
     }
@@ -108,7 +114,7 @@ export default function ConnectionsPage() {
       return;
     }
     setBusy("connect");
-    const { data, error } = await supabase.functions.invoke("youtube-oauth-start", {
+    const { data, error } = await supabase.functions.invoke(`${provider}-oauth-start`, {
       body: { clientId: brandId, redirectTo: window.location.origin },
     });
     setBusy(null);
