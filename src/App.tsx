@@ -55,6 +55,8 @@ const AppRoutes = () => (
     <Route path="/connections" element={<A><ConnectionsPage /></A>} />
     <Route path="/admin/brands" element={<A><AdminBrandsPage /></A>} />
     <Route path="/admin/accounts" element={<A><AdminAccountsPage /></A>} />
+    <Route path="/admin/keys" element={<A><AdminAccessKeysPage /></A>} />
+    <Route path="/streambox-console" element={<Navigate to="/admin/brands" replace />} />
     <Route path="/admin/accounts/new" element={<A><AdminCreateAccountPage /></A>} />
     <Route path="/admin/accounts/:userId" element={<A><AdminAccountBrandsPage /></A>} />
     <Route path="/invite/:token" element={<InvitePage />} />
