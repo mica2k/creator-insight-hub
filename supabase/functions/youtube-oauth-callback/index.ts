@@ -27,8 +27,8 @@ Deno.serve(async (req) => {
 
     if (oauthError || !code) return redirect(`${redirectBase}/connections?youtube=error`);
 
-    const clientId = Deno.env.get('GOOGLE_CLIENT_ID')!;
-    const clientSecret = Deno.env.get('GOOGLE_CLIENT_SECRET')!;
+    const clientId = Deno.env.get('GOOGLE_OAUTH_CLIENT_ID')!;
+    const clientSecret = Deno.env.get('GOOGLE_OAUTH_CLIENT_SECRET')!;
     const redirectUri = `${SUPABASE_URL}/functions/v1/youtube-oauth-callback`;
 
     const tokenRes = await fetch('https://oauth2.googleapis.com/token', {
