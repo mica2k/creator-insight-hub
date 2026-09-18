@@ -72,6 +72,9 @@ export default function LoginPage() {
     setBusy("form");
     try {
       if (mode === "signup") {
+        if (accessCode.trim()) {
+          sessionStorage.setItem(PENDING_CODE_KEY, accessCode.trim().toUpperCase());
+        }
         const { data, error } = await supabase.auth.signUp({
           email: email.trim(),
           password,
