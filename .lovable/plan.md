@@ -10,7 +10,7 @@ Enregistrer vos identifiants Google, puis vérifier que la connexion YouTube rem
 - URL de redirection à déclarer chez Google : `https://qmngjmyekxrwntzmmicn.supabase.co/functions/v1/youtube-oauth-callback`
 
 ## Étapes proposées
-1. Ouvrir le formulaire sécurisé pour enregistrer votre **ID client** et votre **secret client** Google.
+1. Brancher le code sur vos identifiants déjà enregistrés (`GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`) et redéployer les trois fonctions.
 2. Vérifier que la page Connexions affiche bien YouTube comme disponible et propose l'autorisation Google.
 3. Après votre autorisation, lancer un premier import et contrôler que les Statistiques et la page Contenus se remplissent.
 4. Corriger le cas échéant les erreurs remontées par Google (API non activée, URL de redirection non déclarée, compte de test manquant).
