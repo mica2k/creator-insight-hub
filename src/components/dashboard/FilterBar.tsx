@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Pencil, RotateCcw, SlidersHorizontal } from 'lucide-react';
-import { creators } from '@/data/mockData';
+import { useClients } from '@/hooks/useClients';
 
 type Platform = 'all' | 'instagram' | 'youtube' | 'facebook';
 type DateRange = '7D' | '30D' | '90D';
@@ -11,7 +11,8 @@ interface FilterBarProps {
 }
 
 export function FilterBar({ editMode, onToggleEditMode }: FilterBarProps) {
-  const [selectedCreators, setSelectedCreators] = useState<string[]>(creators.map(c => c.id));
+  const { clients } = useClients();
+  const [selectedCreators, setSelectedCreators] = useState<string[]>([]);
   const [platform, setPlatform] = useState<Platform>('all');
   const [dateRange, setDateRange] = useState<DateRange>('30D');
   const [filtersOpen, setFiltersOpen] = useState(false);
