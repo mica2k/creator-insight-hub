@@ -49,6 +49,7 @@ const AppRoutes = () => (
     <Route path="/reporting" element={<P><PortalReports /></P>} />
     <Route path="/trends" element={<P><TrendsPage /></P>} />
     <Route path="/connections" element={<P><ConnectionsPage /></P>} />
+    <Route path="/admin/brands" element={<P><AdminBrandsPage /></P>} />
     <Route path="/settings" element={<Navigate to="/connections" replace />} />
     <Route path="*" element={<NotFound />} />
   </Routes>
