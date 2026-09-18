@@ -21,6 +21,7 @@ import AdminAccountsPage from "./pages/AdminAccountsPage";
 import AdminAccountBrandsPage from "./pages/AdminAccountBrandsPage";
 import InvitePage from "./pages/InvitePage";
 import LoginPage from "./pages/LoginPage";
+import ResetPasswordPage from "./pages/ResetPasswordPage";
 import PortalOverview from "./pages/portal/PortalOverview";
 import PortalContent from "./pages/portal/PortalContent";
 import PortalReports from "./pages/portal/PortalReports";
@@ -35,6 +36,7 @@ const P = ({ children }: { children: React.ReactNode }) => (
 const AppRoutes = () => (
   <Routes>
     <Route path="/login" element={<LoginPage />} />
+    <Route path="/reset-password" element={<ResetPasswordPage />} />
     <Route path="/" element={<P><ChatHub /></P>} />
     <Route path="/c/:id" element={<P><ChatHub /></P>} />
     <Route path="/portal" element={<P><PortalOverview /></P>} />
