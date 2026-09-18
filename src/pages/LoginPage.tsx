@@ -209,15 +209,25 @@ export default function LoginPage() {
 
       <form onSubmit={submit} className="space-y-3.5" noValidate>
         {mode === "signup" && (
-          <Field label="Nom complet" error={errors.fullName}>
-            <input
-              value={fullName}
-              onChange={(e) => setFullName(e.target.value)}
-              autoComplete="name"
-              placeholder="Marie Dupont"
-              className="auth-input"
-            />
-          </Field>
+          <>
+            <Field label="Nom complet" error={errors.fullName}>
+              <input
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+                autoComplete="name"
+                placeholder="Marie Dupont"
+                className="auth-input"
+              />
+            </Field>
+            <Field label="Code d'accès (reçu après paiement)">
+              <input
+                value={accessCode}
+                onChange={(e) => setAccessCode(e.target.value.toUpperCase())}
+                placeholder="SBX-XXXX-XXXX"
+                className="auth-input tracking-[0.12em]"
+              />
+            </Field>
+          </>
         )}
 
         <Field label="Adresse e-mail" error={errors.email}>
