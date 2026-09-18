@@ -4,10 +4,11 @@ import {
   Plus, MessageSquare, Trash2,
   ChevronDown, ChevronRight,
   LayoutDashboard, BarChart3, FileText, Wallet, Trophy, TrendingUp,
-  Inbox, Ear, PlugZap,
+  Inbox, Ear, PlugZap, Building2,
 } from "lucide-react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
+import { useUserRole } from "@/hooks/useUserRole";
 import { JackLogo } from "./JackLogo";
 
 interface Conversation {
@@ -29,6 +30,7 @@ const AGENCY_LINKS = [
 
 export function JackSidebar({ refreshKey = 0 }: { refreshKey?: number }) {
   const { user } = useAuth();
+  const { isAdmin } = useUserRole();
   const { id: activeId } = useParams();
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -129,10 +131,15 @@ export function JackSidebar({ refreshKey = 0 }: { refreshKey?: number }) {
           </SideLink>
         </div>
 
-        <div className="mt-5 mb-3">
+        <div className="mt-5 mb-3 space-y-0.5">
           <SideLink to="/connections" icon={PlugZap} active={pathname === "/connections"}>
             Connexions sociales
           </SideLink>
+          {isAdmin && (
+            <SideLink to="/admin/brands" icon={Building2} active={pathname === "/admin/brands"}>
+              Marques (admin)
+            </SideLink>
+          )}
         </div>
       </div>
     </aside>

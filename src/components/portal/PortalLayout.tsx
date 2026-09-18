@@ -1,11 +1,12 @@
 import { ReactNode, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
-  BarChart3, PlayCircle, FileText, MessageSquare, PlugZap, ChevronDown, LogOut, Menu, X, Check,
+  BarChart3, PlayCircle, FileText, MessageSquare, PlugZap, ChevronDown, LogOut, Menu, X, Check, Building2,
 } from "lucide-react";
 import { JackLogo } from "@/components/jack/JackLogo";
 import { useAuth } from "@/hooks/useAuth";
 import { useClients } from "@/hooks/useClients";
+import { useUserRole } from "@/hooks/useUserRole";
 
 const LINKS = [
   { to: "/portal", icon: BarChart3, label: "Statistiques" },
@@ -30,12 +31,17 @@ export function PortalLayout({
   const navigate = useNavigate();
   const { user, signOut } = useAuth();
   const { clients, activeClient, selectClient } = useClients();
+  const { isAdmin } = useUserRole();
   const [switcherOpen, setSwitcherOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  const links = isAdmin
+    ? [...LINKS, { to: "/admin/brands", icon: Building2, label: "Marques (admin)" }]
+    : LINKS;
+
   const nav = (
     <nav className="space-y-0.5">
-      {LINKS.map((l) => {
+      {links.map((l) => {
         const active = pathname === l.to;
         return (
           <Link

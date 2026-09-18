@@ -16,6 +16,7 @@ import RoiPage from "./pages/RoiPage";
 import BenchmarkPage from "./pages/BenchmarkPage";
 import ChatHub from "./pages/ChatHub";
 import ConnectionsPage from "./pages/ConnectionsPage";
+import AdminBrandsPage from "./pages/AdminBrandsPage";
 import LoginPage from "./pages/LoginPage";
 import PortalOverview from "./pages/portal/PortalOverview";
 import PortalContent from "./pages/portal/PortalContent";
@@ -48,6 +49,7 @@ const AppRoutes = () => (
     <Route path="/reporting" element={<P><PortalReports /></P>} />
     <Route path="/trends" element={<P><TrendsPage /></P>} />
     <Route path="/connections" element={<P><ConnectionsPage /></P>} />
+    <Route path="/admin/brands" element={<P><AdminBrandsPage /></P>} />
     <Route path="/settings" element={<Navigate to="/connections" replace />} />
     <Route path="*" element={<NotFound />} />
   </Routes>
