@@ -10,8 +10,12 @@ import { useClients } from "@/hooks/useClients";
 import { useUserRole } from "@/hooks/useUserRole";
 
 const LINKS = [
-  { to: "/portal", icon: BarChart3, label: "Statistiques" },
-  { to: "/portal/content", icon: PlayCircle, label: "Contenus" },
+  { to: "/portal", icon: LayoutDashboard, label: "Vue d'ensemble" },
+  { to: "/portal/episodes", icon: Mic, label: "Épisodes" },
+  { to: "/portal/guests", icon: Users, label: "Invités" },
+  { to: "/portal/clips", icon: Film, label: "Clips & contenus" },
+  { to: "/portal/listening", icon: Headphones, label: "Statistiques d'écoute" },
+  { to: "/portal/social", icon: BarChart3, label: "Réseaux sociaux" },
   { to: "/portal/reports", icon: FileText, label: "Rapports" },
   { to: "/", icon: MessageSquare, label: "Jack — recherche IA" },
   { to: "/connections", icon: PlugZap, label: "Connexions" },
