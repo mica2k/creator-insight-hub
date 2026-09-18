@@ -269,6 +269,12 @@ export default function ConnectionsPage() {
             Console → Identifiants → ID client OAuth (application Web), ajoutez l'URL de redirection
             ci-dessous, puis activez « YouTube Data API v3 » et « YouTube Analytics API ».
           </div>
+          <div>
+            <strong className="text-foreground">Configuration Meta (Instagram).</strong> Le compte
+            Instagram doit être professionnel et relié à une page Facebook. Dans votre application
+            Meta → Facebook Login → Paramètres, ajoutez la même URL de redirection (en remplaçant
+            <code className="mx-1">youtube</code>par<code className="mx-1">instagram</code>).
+          </div>
           {redirectUri && (
             <div className="flex items-center gap-2">
               <code className="flex-1 truncate rounded bg-background border border-border px-2 py-1 text-[11px] text-foreground">
