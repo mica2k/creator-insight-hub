@@ -3,17 +3,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import AgencyOverview from "./pages/AgencyOverview";
-import CreatorProfile from "./pages/CreatorProfile";
-import PlatformComparison from "./pages/PlatformComparison";
-import TrendsPage from "./pages/TrendsPage";
 import NotFound from "./pages/NotFound";
-import InboxPage from "./pages/InboxPage";
-import SocialListeningPage from "./pages/SocialListeningPage";
-import AnalyticsPage from "./pages/AnalyticsPage";
-import ReportingPage from "./pages/ReportingPage";
-import RoiPage from "./pages/RoiPage";
-import BenchmarkPage from "./pages/BenchmarkPage";
 import ChatHub from "./pages/ChatHub";
 import ConnectionsPage from "./pages/ConnectionsPage";
 import AdminBrandsPage from "./pages/AdminBrandsPage";
@@ -24,6 +14,10 @@ import InvitePage from "./pages/InvitePage";
 import LoginPage from "./pages/LoginPage";
 import ResetPasswordPage from "./pages/ResetPasswordPage";
 import PortalOverview from "./pages/portal/PortalOverview";
+import PortalEpisodes from "./pages/portal/PortalEpisodes";
+import PortalGuests from "./pages/portal/PortalGuests";
+import PortalClips from "./pages/portal/PortalClips";
+import PortalListening from "./pages/portal/PortalListening";
 import PortalContent from "./pages/portal/PortalContent";
 import PortalReports from "./pages/portal/PortalReports";
 import { ProtectedRoute } from "./components/ProtectedRoute";
@@ -41,19 +35,15 @@ const AppRoutes = () => (
     <Route path="/" element={<P><ChatHub /></P>} />
     <Route path="/c/:id" element={<P><ChatHub /></P>} />
     <Route path="/portal" element={<P><PortalOverview /></P>} />
-    <Route path="/portal/content" element={<P><PortalContent /></P>} />
+    <Route path="/portal/episodes" element={<P><PortalEpisodes /></P>} />
+    <Route path="/portal/guests" element={<P><PortalGuests /></P>} />
+    <Route path="/portal/clips" element={<P><PortalClips /></P>} />
+    <Route path="/portal/listening" element={<P><PortalListening /></P>} />
+    <Route path="/portal/social" element={<P><PortalContent /></P>} />
+    <Route path="/portal/content" element={<Navigate to="/portal/social" replace />} />
     <Route path="/portal/reports" element={<P><PortalReports /></P>} />
-    <Route path="/dashboard" element={<Navigate to="/views" replace />} />
-    <Route path="/views" element={<P><AgencyOverview /></P>} />
-    <Route path="/creator/:id" element={<P><CreatorProfile /></P>} />
-    <Route path="/comparison" element={<P><PlatformComparison /></P>} />
-    <Route path="/inbox" element={<P><InboxPage /></P>} />
-    <Route path="/listening" element={<P><SocialListeningPage /></P>} />
-    <Route path="/analytics" element={<P><AnalyticsPage /></P>} />
-    <Route path="/roi" element={<P><RoiPage /></P>} />
-    <Route path="/benchmark" element={<P><BenchmarkPage /></P>} />
-    <Route path="/reporting" element={<P><PortalReports /></P>} />
-    <Route path="/trends" element={<P><TrendsPage /></P>} />
+    <Route path="/dashboard" element={<Navigate to="/portal" replace />} />
+    <Route path="/views" element={<Navigate to="/portal" replace />} />
     <Route path="/connections" element={<P><ConnectionsPage /></P>} />
     <Route path="/admin/brands" element={<P><AdminBrandsPage /></P>} />
     <Route path="/admin/accounts" element={<P><AdminAccountsPage /></P>} />
