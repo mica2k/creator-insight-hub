@@ -39,6 +39,7 @@ const AppRoutes = () => (
   <Routes>
     <Route path="/login" element={<LoginPage />} />
     <Route path="/reset-password" element={<ResetPasswordPage />} />
+    <Route path="/activate" element={<ActivatePage />} />
     <Route path="/" element={<P><ChatHub /></P>} />
     <Route path="/c/:id" element={<P><ChatHub /></P>} />
     <Route path="/portal" element={<P><PortalOverview /></P>} />
