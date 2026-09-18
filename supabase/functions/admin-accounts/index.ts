@@ -85,12 +85,15 @@ Deno.serve(async (req) => {
     await admin.from('user_roles').insert({ user_id: userId, role }).select().maybeSingle();
 
     if (clientIds.length) {
-      await admin
+      const { data: existingLinks } = await admin
         .from('user_clients')
-        .upsert(
-          clientIds.map((client_id) => ({ user_id: userId, client_id })),
-          { onConflict: 'user_id,client_id', ignoreDuplicates: true },
-        );
+        .select('client_id')
+        .eq('user_id', userId);
+      const have = new Set((existingLinks ?? []).map((l: any) => l.client_id));
+      const rows = clientIds
+        .filter((id) => !have.has(id))
+        .map((client_id) => ({ user_id: userId, client_id }));
+      if (rows.length) await admin.from('user_clients').insert(rows);
     }
 
     return json({
