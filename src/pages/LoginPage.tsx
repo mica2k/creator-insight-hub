@@ -6,6 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { useAuth } from "@/hooks/useAuth";
 import { JackLogo } from "@/components/jack/JackLogo";
+import { PENDING_CODE_KEY } from "@/pages/ActivatePage";
 import { toast } from "sonner";
 
 type Mode = "signin" | "signup" | "forgot";
@@ -35,6 +36,7 @@ export default function LoginPage() {
 
   const [mode, setMode] = useState<Mode>("signin");
   const [fullName, setFullName] = useState("");
+  const [accessCode, setAccessCode] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPw, setShowPw] = useState(false);
@@ -71,6 +73,9 @@ export default function LoginPage() {
     setBusy("form");
     try {
       if (mode === "signup") {
+        if (accessCode.trim()) {
+          sessionStorage.setItem(PENDING_CODE_KEY, accessCode.trim().toUpperCase());
+        }
         const { data, error } = await supabase.auth.signUp({
           email: email.trim(),
           password,
@@ -209,15 +214,25 @@ export default function LoginPage() {
 
       <form onSubmit={submit} className="space-y-3.5" noValidate>
         {mode === "signup" && (
-          <Field label="Nom complet" error={errors.fullName}>
-            <input
-              value={fullName}
-              onChange={(e) => setFullName(e.target.value)}
-              autoComplete="name"
-              placeholder="Marie Dupont"
-              className="auth-input"
-            />
-          </Field>
+          <>
+            <Field label="Nom complet" error={errors.fullName}>
+              <input
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+                autoComplete="name"
+                placeholder="Marie Dupont"
+                className="auth-input"
+              />
+            </Field>
+            <Field label="Code d'accès (reçu après paiement)">
+              <input
+                value={accessCode}
+                onChange={(e) => setAccessCode(e.target.value.toUpperCase())}
+                placeholder="SBX-XXXX-XXXX"
+                className="auth-input tracking-[0.12em]"
+              />
+            </Field>
+          </>
         )}
 
         <Field label="Adresse e-mail" error={errors.email}>

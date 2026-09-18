@@ -12,6 +12,8 @@ import AdminCreateAccountPage from "./pages/AdminCreateAccountPage";
 import AdminAccountBrandsPage from "./pages/AdminAccountBrandsPage";
 import InvitePage from "./pages/InvitePage";
 import LoginPage from "./pages/LoginPage";
+import ActivatePage from "./pages/ActivatePage";
+import AdminAccessKeysPage from "./pages/AdminAccessKeysPage";
 import ResetPasswordPage from "./pages/ResetPasswordPage";
 import PortalOverview from "./pages/portal/PortalOverview";
 import PortalEpisodes from "./pages/portal/PortalEpisodes";
@@ -37,6 +39,7 @@ const AppRoutes = () => (
   <Routes>
     <Route path="/login" element={<LoginPage />} />
     <Route path="/reset-password" element={<ResetPasswordPage />} />
+    <Route path="/activate" element={<ActivatePage />} />
     <Route path="/" element={<P><ChatHub /></P>} />
     <Route path="/c/:id" element={<P><ChatHub /></P>} />
     <Route path="/portal" element={<P><PortalOverview /></P>} />
@@ -52,6 +55,8 @@ const AppRoutes = () => (
     <Route path="/connections" element={<A><ConnectionsPage /></A>} />
     <Route path="/admin/brands" element={<A><AdminBrandsPage /></A>} />
     <Route path="/admin/accounts" element={<A><AdminAccountsPage /></A>} />
+    <Route path="/admin/keys" element={<A><AdminAccessKeysPage /></A>} />
+    <Route path="/streambox-console" element={<Navigate to="/admin/brands" replace />} />
     <Route path="/admin/accounts/new" element={<A><AdminCreateAccountPage /></A>} />
     <Route path="/admin/accounts/:userId" element={<A><AdminAccountBrandsPage /></A>} />
     <Route path="/invite/:token" element={<InvitePage />} />
