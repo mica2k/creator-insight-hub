@@ -15,7 +15,7 @@ Deno.serve(async (req) => {
 
   try {
     const redirectUri = `${SUPABASE_URL}/functions/v1/youtube-oauth-callback`;
-    const clientId = Deno.env.get('GOOGLE_CLIENT_ID');
+    const clientId = Deno.env.get('GOOGLE_OAUTH_CLIENT_ID');
     if (!clientId) {
       return json(
         { error: "Identifiants Google non configurés. Ajoutez d'abord votre ID client.", redirectUri },
