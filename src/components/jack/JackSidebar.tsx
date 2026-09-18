@@ -129,10 +129,15 @@ export function JackSidebar({ refreshKey = 0 }: { refreshKey?: number }) {
           </SideLink>
         </div>
 
-        <div className="mt-5 mb-3">
+        <div className="mt-5 mb-3 space-y-0.5">
           <SideLink to="/connections" icon={PlugZap} active={pathname === "/connections"}>
             Connexions sociales
           </SideLink>
+          {isAdmin && (
+            <SideLink to="/admin/brands" icon={Building2} active={pathname === "/admin/brands"}>
+              Marques (admin)
+            </SideLink>
+          )}
         </div>
       </div>
     </aside>
