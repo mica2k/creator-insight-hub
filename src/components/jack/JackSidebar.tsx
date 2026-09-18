@@ -102,7 +102,7 @@ export function JackSidebar({ refreshKey = 0 }: { refreshKey?: number }) {
             className="w-full flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold text-muted-foreground uppercase tracking-[0.1em] hover:bg-sidebar-accent/60 transition-colors"
           >
             {agencyOpen ? <ChevronDown size={12} /> : <ChevronRight size={12} />}
-            Espace agence
+            Portail podcast
           </button>
           {agencyOpen && (
             <div className="mt-0.5 space-y-0.5">

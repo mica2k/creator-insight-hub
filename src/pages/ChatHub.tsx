@@ -10,28 +10,25 @@ import { JackSidebar } from "@/components/jack/JackSidebar";
 import { ArtifactPanel } from "@/components/jack/ArtifactPanel";
 import { JackLogo } from "@/components/jack/JackLogo";
 
-import { LayoutDashboard, BarChart3, FileText, Wallet, Trophy, TrendingUp, Inbox, Ear, PlugZap } from "lucide-react";
+import { LayoutDashboard, BarChart3, FileText, PlugZap, Mic, Users, Film, Headphones } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const SUGGESTIONS = [
-  "Donne-moi un aperçu de toutes mes marques.",
-  "Top 5 vidéos YouTube ce mois-ci, sous forme de tableau.",
-  "5 idées de vidéos pour une marque lifestyle.",
-  "Génère un graphique d'engagement par plateforme.",
+  "Résume la performance du podcast ce mois-ci.",
+  "Quels épisodes ont le mieux marché ?",
+  "Propose 5 idées d'invités pour les prochains épisodes.",
+  "Écris 3 accroches de clips pour le dernier épisode.",
 ];
 
 const HOME_WIDGETS = [
-  { to: "/portal", icon: BarChart3, label: "Statistiques", desc: "Performances de votre marque" },
-  { to: "/portal/content", icon: FileText, label: "Contenus", desc: "Bibliothèque de vos vidéos" },
+  { to: "/portal", icon: LayoutDashboard, label: "Vue d'ensemble", desc: "Le podcast en un coup d'œil" },
+  { to: "/portal/episodes", icon: Mic, label: "Épisodes", desc: "Tous les épisodes et leur statut" },
+  { to: "/portal/guests", icon: Users, label: "Invités", desc: "Contactés, confirmés, enregistrés" },
+  { to: "/portal/clips", icon: Film, label: "Clips & contenus", desc: "Extraits tirés des épisodes" },
+  { to: "/portal/listening", icon: Headphones, label: "Écoutes", desc: "Audience du podcast" },
+  { to: "/portal/social", icon: BarChart3, label: "Réseaux sociaux", desc: "YouTube, Instagram & co" },
   { to: "/portal/reports", icon: FileText, label: "Rapports", desc: "Rapports StreamBox" },
-  { to: "/connections", icon: PlugZap, label: "Connexions sociales", desc: "YouTube, Instagram, Facebook, TikTok" },
-  { to: "/views", icon: LayoutDashboard, label: "Vues & Dashboards", desc: "Vue d'ensemble agence" },
-  { to: "/analytics", icon: BarChart3, label: "Analytics", desc: "Performances détaillées" },
-  { to: "/reporting", icon: FileText, label: "Reporting", desc: "Rapports clients" },
-  { to: "/roi", icon: Wallet, label: "ROI", desc: "Retour sur investissement" },
-  { to: "/benchmark", icon: Trophy, label: "Benchmark", desc: "Comparaison concurrents" },
-  { to: "/trends", icon: TrendingUp, label: "Tendances", desc: "Sujets émergents" },
-  { to: "/inbox", icon: Inbox, label: "Inbox", desc: "Messages unifiés" },
+  { to: "/connections", icon: PlugZap, label: "Connexions", desc: "YouTube, Instagram, Facebook, TikTok" },
 ];
 
 export default function ChatHub() {
