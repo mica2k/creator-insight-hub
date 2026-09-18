@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Pencil, RotateCcw, SlidersHorizontal } from 'lucide-react';
-import { creators } from '@/data/mockData';
+import { useClients } from '@/hooks/useClients';
 
 type Platform = 'all' | 'instagram' | 'youtube' | 'facebook';
 type DateRange = '7D' | '30D' | '90D';
@@ -11,7 +11,8 @@ interface FilterBarProps {
 }
 
 export function FilterBar({ editMode, onToggleEditMode }: FilterBarProps) {
-  const [selectedCreators, setSelectedCreators] = useState<string[]>(creators.map(c => c.id));
+  const { clients } = useClients();
+  const [selectedCreators, setSelectedCreators] = useState<string[]>([]);
   const [platform, setPlatform] = useState<Platform>('all');
   const [dateRange, setDateRange] = useState<DateRange>('30D');
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -36,19 +37,21 @@ export function FilterBar({ editMode, onToggleEditMode }: FilterBarProps) {
       {/* Desktop filter bar */}
       <div className="pbi-filter-bar hidden md:flex">
         <div className="flex items-center gap-1.5 flex-1 overflow-x-auto">
-          <span className="text-[10px] uppercase tracking-wider text-muted-foreground mr-1 shrink-0">Creators</span>
-          {creators.filter(c => !c.is_archived).map(creator => (
+          <span className="text-[10px] uppercase tracking-wider text-muted-foreground mr-1 shrink-0">Marques</span>
+          {clients.length === 0 && (
+            <span className="text-[11px] text-muted-foreground shrink-0">Aucune marque</span>
+          )}
+          {clients.map(client => (
             <button
-              key={creator.id}
-              onClick={() => toggleCreator(creator.id)}
+              key={client.id}
+              onClick={() => toggleCreator(client.id)}
               className={`flex items-center gap-1.5 px-2 py-1 rounded text-xs transition-colors shrink-0 ${
-                selectedCreators.includes(creator.id)
+                selectedCreators.includes(client.id)
                   ? 'bg-muted text-foreground'
                   : 'bg-transparent text-muted-foreground border border-border'
               }`}
             >
-              <div className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: creator.color_hex }} />
-              {creator.name.split(' ')[0]}
+              {client.name}
             </button>
           ))}
         </div>
@@ -145,20 +148,22 @@ export function FilterBar({ editMode, onToggleEditMode }: FilterBarProps) {
               </div>
             </div>
             <div>
-              <div className="text-[10px] uppercase tracking-wider text-muted-foreground mb-1">Créateurs</div>
+              <div className="text-[10px] uppercase tracking-wider text-muted-foreground mb-1">Marques</div>
               <div className="flex items-center gap-1.5 flex-wrap">
-                {creators.filter(c => !c.is_archived).map(creator => (
+                {clients.length === 0 && (
+                  <span className="text-[11px] text-muted-foreground">Aucune marque</span>
+                )}
+                {clients.map(client => (
                   <button
-                    key={creator.id}
-                    onClick={() => toggleCreator(creator.id)}
+                    key={client.id}
+                    onClick={() => toggleCreator(client.id)}
                     className={`flex items-center gap-1.5 px-2 py-1 rounded text-xs ${
-                      selectedCreators.includes(creator.id)
+                      selectedCreators.includes(client.id)
                         ? 'bg-muted text-foreground'
                         : 'bg-transparent text-muted-foreground border border-border'
                     }`}
                   >
-                    <div className="w-2 h-2 rounded-full" style={{ backgroundColor: creator.color_hex }} />
-                    {creator.name.split(' ')[0]}
+                    {client.name}
                   </button>
                 ))}
               </div>
