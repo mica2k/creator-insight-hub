@@ -21,11 +21,16 @@ import PortalListening from "./pages/portal/PortalListening";
 import PortalContent from "./pages/portal/PortalContent";
 import PortalReports from "./pages/portal/PortalReports";
 import { ProtectedRoute } from "./components/ProtectedRoute";
+import { AdminRoute } from "./components/AdminRoute";
 
 const queryClient = new QueryClient();
 
 const P = ({ children }: { children: React.ReactNode }) => (
   <ProtectedRoute>{children}</ProtectedRoute>
+);
+
+const A = ({ children }: { children: React.ReactNode }) => (
+  <AdminRoute>{children}</AdminRoute>
 );
 
 const AppRoutes = () => (
