@@ -4,7 +4,7 @@ import {
   Plus, MessageSquare, Trash2,
   ChevronDown, ChevronRight,
   LayoutDashboard, BarChart3, FileText, Wallet, Trophy, TrendingUp,
-  Inbox, Ear, PlugZap, Building2,
+  Inbox, Ear, PlugZap, Building2, Users,
 } from "lucide-react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";

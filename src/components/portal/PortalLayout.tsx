@@ -1,7 +1,7 @@
 import { ReactNode, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
-  BarChart3, PlayCircle, FileText, MessageSquare, PlugZap, ChevronDown, LogOut, Menu, X, Check, Building2,
+  BarChart3, PlayCircle, FileText, MessageSquare, PlugZap, ChevronDown, LogOut, Menu, X, Check, Building2, Users,
 } from "lucide-react";
 import { JackLogo } from "@/components/jack/JackLogo";
 import { useAuth } from "@/hooks/useAuth";
