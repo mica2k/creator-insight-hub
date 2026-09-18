@@ -9,7 +9,7 @@ import { toast } from "sonner";
 export const PENDING_CODE_KEY = "sb_pending_access_code";
 
 export default function ActivatePage() {
-  const { user, signOut } = useAuth();
+  const { user, signOut, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
