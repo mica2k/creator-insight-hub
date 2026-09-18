@@ -129,7 +129,7 @@ export default function ConnectionsPage() {
 
   const handleSync = async (conn: Connection) => {
     setBusy(conn.id);
-    const { data, error } = await supabase.functions.invoke("youtube-sync", {
+    const { data, error } = await supabase.functions.invoke(`${conn.provider}-sync`, {
       body: { clientId: conn.client_id ?? brandId },
     });
     setBusy(null);
@@ -137,7 +137,10 @@ export default function ConnectionsPage() {
       toast.error(data?.error ?? "L'import a échoué.");
       return;
     }
-    toast.success(`${data.videos} vidéo(s) importée(s) — ${Number(data.followers).toLocaleString("fr-FR")} abonnés`);
+    const count = data.videos ?? data.posts ?? 0;
+    toast.success(
+      `${count} publication(s) importée(s) — ${Number(data.followers ?? 0).toLocaleString("fr-FR")} abonnés`,
+    );
     load();
   };
 
