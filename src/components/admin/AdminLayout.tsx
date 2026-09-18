@@ -1,11 +1,12 @@
 import { ReactNode, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Building2, Users, PlugZap, ArrowLeft, LogOut, Menu, X, ShieldCheck } from "lucide-react";
+import { Building2, Users, PlugZap, ArrowLeft, LogOut, Menu, X, ShieldCheck, KeyRound } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 
 const LINKS = [
   { to: "/admin/brands", icon: Building2, label: "Marques" },
   { to: "/admin/accounts", icon: Users, label: "Comptes clients" },
+  { to: "/admin/keys", icon: KeyRound, label: "Codes d'accès" },
   { to: "/connections", icon: PlugZap, label: "Connexions sociales" },
 ];
 
