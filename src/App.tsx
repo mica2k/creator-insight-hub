@@ -16,6 +16,7 @@ import RoiPage from "./pages/RoiPage";
 import BenchmarkPage from "./pages/BenchmarkPage";
 import ChatHub from "./pages/ChatHub";
 import ConnectionsPage from "./pages/ConnectionsPage";
+import AdminBrandsPage from "./pages/AdminBrandsPage";
 import LoginPage from "./pages/LoginPage";
 import PortalOverview from "./pages/portal/PortalOverview";
 import PortalContent from "./pages/portal/PortalContent";
