@@ -3,8 +3,8 @@ import { supabase } from "@/integrations/supabase/client";
 import {
   Plus, MessageSquare, Trash2,
   ChevronDown, ChevronRight,
-  LayoutDashboard, BarChart3, FileText, Wallet, Trophy, TrendingUp,
-  Inbox, Ear, PlugZap, Building2, Users,
+  LayoutDashboard, BarChart3, FileText,
+  PlugZap, Building2, Users, Mic, Film, Headphones,
 } from "lucide-react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
@@ -18,14 +18,13 @@ interface Conversation {
 }
 
 const AGENCY_LINKS = [
-  { to: "/views", icon: LayoutDashboard, label: "Vues & Dashboards" },
-  { to: "/analytics", icon: BarChart3, label: "Analytics" },
-  { to: "/reporting", icon: FileText, label: "Reporting" },
-  { to: "/roi", icon: Wallet, label: "ROI" },
-  { to: "/benchmark", icon: Trophy, label: "Benchmark" },
-  { to: "/trends", icon: TrendingUp, label: "Tendances" },
-  { to: "/inbox", icon: Inbox, label: "Inbox" },
-  { to: "/listening", icon: Ear, label: "Social Listening" },
+  { to: "/portal", icon: LayoutDashboard, label: "Vue d'ensemble" },
+  { to: "/portal/episodes", icon: Mic, label: "Épisodes" },
+  { to: "/portal/guests", icon: Users, label: "Invités" },
+  { to: "/portal/clips", icon: Film, label: "Clips & contenus" },
+  { to: "/portal/listening", icon: Headphones, label: "Statistiques d'écoute" },
+  { to: "/portal/social", icon: BarChart3, label: "Réseaux sociaux" },
+  { to: "/portal/reports", icon: FileText, label: "Rapports" },
 ];
 
 export function JackSidebar({ refreshKey = 0 }: { refreshKey?: number }) {
@@ -103,7 +102,7 @@ export function JackSidebar({ refreshKey = 0 }: { refreshKey?: number }) {
             className="w-full flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold text-muted-foreground uppercase tracking-[0.1em] hover:bg-sidebar-accent/60 transition-colors"
           >
             {agencyOpen ? <ChevronDown size={12} /> : <ChevronRight size={12} />}
-            Espace agence
+            Portail podcast
           </button>
           {agencyOpen && (
             <div className="mt-0.5 space-y-0.5">
@@ -114,21 +113,6 @@ export function JackSidebar({ refreshKey = 0 }: { refreshKey?: number }) {
               ))}
             </div>
           )}
-        </div>
-
-        <div className="mt-5 space-y-0.5">
-          <div className="px-2 text-[11px] font-semibold text-muted-foreground uppercase tracking-[0.1em] mb-1.5">
-            Portail client
-          </div>
-          <SideLink to="/portal" icon={BarChart3} active={pathname === "/portal"}>
-            Statistiques
-          </SideLink>
-          <SideLink to="/portal/content" icon={FileText} active={pathname === "/portal/content"}>
-            Contenus
-          </SideLink>
-          <SideLink to="/portal/reports" icon={FileText} active={pathname === "/portal/reports"}>
-            Rapports
-          </SideLink>
         </div>
 
         <div className="mt-5 mb-3 space-y-0.5">

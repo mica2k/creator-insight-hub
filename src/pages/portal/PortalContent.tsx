@@ -42,7 +42,7 @@ export default function PortalContent() {
 
   return (
     <PortalLayout
-      title="Contenus"
+      title="Réseaux sociaux"
       subtitle={activeClient ? `${items.length} contenu(s) — ${activeClient.name}` : "Aucune marque sélectionnée"}
     >
       {!activeClient ? (

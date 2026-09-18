@@ -1,17 +1,16 @@
-import { Home, ChevronLeft, ChevronRight, Sparkles, Inbox, Ear, PieChart, DollarSign, Target, FileText } from 'lucide-react';
+import { Home, ChevronLeft, ChevronRight, Mic, Users, Film, Headphones, FileText, PlugZap } from 'lucide-react';
 import { NavLink } from '@/components/NavLink';
 import { useState } from 'react';
 import { useIsMobile } from '@/hooks/use-mobile';
 
 const baseItems = [
-  { title: 'Dashboard', url: '/dashboard', icon: Home },
-  { title: 'Analytics', url: '/analytics', icon: PieChart },
-  { title: 'ROI & Conversions', url: '/roi', icon: DollarSign },
-  { title: 'Benchmark', url: '/benchmark', icon: Target },
-  { title: 'Reporting', url: '/reporting', icon: FileText },
-  { title: 'Inbox', url: '/inbox', icon: Inbox },
-  { title: 'Listening', url: '/listening', icon: Ear },
-  { title: 'Tendances IA', url: '/trends', icon: Sparkles },
+  { title: "Vue d'ensemble", url: '/portal', icon: Home },
+  { title: 'Épisodes', url: '/portal/episodes', icon: Mic },
+  { title: 'Invités', url: '/portal/guests', icon: Users },
+  { title: 'Clips & contenus', url: '/portal/clips', icon: Film },
+  { title: "Statistiques d'écoute", url: '/portal/listening', icon: Headphones },
+  { title: 'Rapports', url: '/portal/reports', icon: FileText },
+  { title: 'Connexions', url: '/connections', icon: PlugZap },
 ];
 
 interface DashboardSidebarProps {
