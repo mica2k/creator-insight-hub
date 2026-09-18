@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Copy, Loader2, Mail, Search, Trash2, UserPlus, Users, X } from "lucide-react";
-import { DashboardLayout } from "@/components/dashboard/DashboardLayout";
+import { AdminLayout } from "@/components/admin/AdminLayout";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useUserRole } from "@/hooks/useUserRole";
@@ -157,26 +157,26 @@ export default function AdminAccountsPage() {
 
   if (roleLoading) {
     return (
-      <DashboardLayout>
+      <AdminLayout>
         <div className="p-8 flex items-center gap-2 text-sm text-muted-foreground">
           <Loader2 className="animate-spin" size={16} /> Chargement…
         </div>
-      </DashboardLayout>
+      </AdminLayout>
     );
   }
 
   if (!isAdmin) {
     return (
-      <DashboardLayout>
+      <AdminLayout>
         <div className="p-8 text-sm text-muted-foreground">Cette page est réservée aux administrateurs.</div>
-      </DashboardLayout>
+      </AdminLayout>
     );
   }
 
   const pending = invitations.filter((i) => i.status === "pending");
 
   return (
-    <DashboardLayout>
+    <AdminLayout>
       <div className="p-4 md:p-6 space-y-8 max-w-5xl">
         <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
@@ -330,6 +330,6 @@ export default function AdminAccountsPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </DashboardLayout>
+    </AdminLayout>
   );
 }

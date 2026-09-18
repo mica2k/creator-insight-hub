@@ -21,11 +21,16 @@ import PortalListening from "./pages/portal/PortalListening";
 import PortalContent from "./pages/portal/PortalContent";
 import PortalReports from "./pages/portal/PortalReports";
 import { ProtectedRoute } from "./components/ProtectedRoute";
+import { AdminRoute } from "./components/AdminRoute";
 
 const queryClient = new QueryClient();
 
 const P = ({ children }: { children: React.ReactNode }) => (
   <ProtectedRoute>{children}</ProtectedRoute>
+);
+
+const A = ({ children }: { children: React.ReactNode }) => (
+  <AdminRoute>{children}</AdminRoute>
 );
 
 const AppRoutes = () => (
@@ -44,11 +49,11 @@ const AppRoutes = () => (
     <Route path="/portal/reports" element={<P><PortalReports /></P>} />
     <Route path="/dashboard" element={<Navigate to="/portal" replace />} />
     <Route path="/views" element={<Navigate to="/portal" replace />} />
-    <Route path="/connections" element={<P><ConnectionsPage /></P>} />
-    <Route path="/admin/brands" element={<P><AdminBrandsPage /></P>} />
-    <Route path="/admin/accounts" element={<P><AdminAccountsPage /></P>} />
-    <Route path="/admin/accounts/new" element={<P><AdminCreateAccountPage /></P>} />
-    <Route path="/admin/accounts/:userId" element={<P><AdminAccountBrandsPage /></P>} />
+    <Route path="/connections" element={<A><ConnectionsPage /></A>} />
+    <Route path="/admin/brands" element={<A><AdminBrandsPage /></A>} />
+    <Route path="/admin/accounts" element={<A><AdminAccountsPage /></A>} />
+    <Route path="/admin/accounts/new" element={<A><AdminCreateAccountPage /></A>} />
+    <Route path="/admin/accounts/:userId" element={<A><AdminAccountBrandsPage /></A>} />
     <Route path="/invite/:token" element={<InvitePage />} />
     <Route path="/settings" element={<Navigate to="/connections" replace />} />
     <Route path="*" element={<NotFound />} />

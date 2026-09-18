@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Youtube, Instagram, Facebook, Music2, Check, Loader2, Trash2, RefreshCw, Copy } from "lucide-react";
-import { DashboardLayout } from "@/components/dashboard/DashboardLayout";
+import { AdminLayout } from "@/components/admin/AdminLayout";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useClients } from "@/hooks/useClients";
@@ -157,7 +157,7 @@ export default function ConnectionsPage() {
   const getConn = (p: Provider) => connections.find((c) => c.provider === p);
 
   return (
-    <DashboardLayout>
+    <AdminLayout>
       <div className="max-w-3xl mx-auto py-4 md:py-8 px-2">
         <div className="mb-6">
           <h1 className="font-serif text-3xl font-medium text-foreground tracking-tight">
@@ -297,6 +297,6 @@ export default function ConnectionsPage() {
           )}
         </div>
       </div>
-    </DashboardLayout>
+    </AdminLayout>
   );
 }

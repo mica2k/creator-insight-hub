@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, Building2, Loader2, ShieldCheck } from "lucide-react";
-import { DashboardLayout } from "@/components/dashboard/DashboardLayout";
+import { AdminLayout } from "@/components/admin/AdminLayout";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useUserRole } from "@/hooks/useUserRole";
@@ -82,24 +82,24 @@ export default function AdminAccountBrandsPage() {
 
   if (roleLoading || loading) {
     return (
-      <DashboardLayout>
+      <AdminLayout>
         <div className="p-8 flex items-center gap-2 text-sm text-muted-foreground">
           <Loader2 className="animate-spin" size={16} /> Chargement…
         </div>
-      </DashboardLayout>
+      </AdminLayout>
     );
   }
 
   if (!isAdmin) {
     return (
-      <DashboardLayout>
+      <AdminLayout>
         <div className="p-8 text-sm text-muted-foreground">Cette page est réservée aux administrateurs.</div>
-      </DashboardLayout>
+      </AdminLayout>
     );
   }
 
   return (
-    <DashboardLayout>
+    <AdminLayout>
       <div className="p-4 md:p-6 space-y-6 max-w-3xl">
         <Link to="/admin/accounts" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
           <ArrowLeft size={15} /> Comptes clients
@@ -163,6 +163,6 @@ export default function AdminAccountBrandsPage() {
           </Button>
         </div>
       </div>
-    </DashboardLayout>
+    </AdminLayout>
   );
 }

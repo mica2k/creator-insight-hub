@@ -1,8 +1,8 @@
 import { ReactNode, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
-  BarChart3, PlayCircle, FileText, MessageSquare, PlugZap, ChevronDown, LogOut, Menu, X, Check, Building2, Users,
-  LayoutDashboard, Mic, Film, Headphones,
+  BarChart3, FileText, MessageSquare, ChevronDown, LogOut, Menu, X, Check, Users,
+  LayoutDashboard, Mic, Film, Headphones, ShieldCheck,
 } from "lucide-react";
 import { JackLogo } from "@/components/jack/JackLogo";
 import { useAuth } from "@/hooks/useAuth";
@@ -18,7 +18,6 @@ const LINKS = [
   { to: "/portal/social", icon: BarChart3, label: "Réseaux sociaux" },
   { to: "/portal/reports", icon: FileText, label: "Rapports" },
   { to: "/", icon: MessageSquare, label: "Jack — recherche IA" },
-  { to: "/connections", icon: PlugZap, label: "Connexions" },
 ];
 
 export function PortalLayout({
@@ -40,13 +39,7 @@ export function PortalLayout({
   const [switcherOpen, setSwitcherOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const links = isAdmin
-    ? [
-        ...LINKS,
-        { to: "/admin/brands", icon: Building2, label: "Marques (admin)" },
-        { to: "/admin/accounts", icon: Users, label: "Comptes clients (admin)" },
-      ]
-    : LINKS;
+  const links = LINKS;
 
   const nav = (
     <nav className="space-y-0.5">
@@ -112,6 +105,19 @@ export function PortalLayout({
       </div>
 
       <div className="px-3 mt-5 flex-1 overflow-y-auto">{nav}</div>
+
+      {isAdmin && (
+        <div className="px-3 pb-2">
+          <Link
+            to="/admin/brands"
+            onClick={() => setMobileOpen(false)}
+            className="flex items-center gap-2 rounded-xl bg-[hsl(var(--admin-sidebar))] px-3 py-2 text-[13px] font-medium text-white hover:opacity-90 transition-opacity"
+          >
+            <ShieldCheck size={15} className="text-primary" />
+            Console admin
+          </Link>
+        </div>
+      )}
 
       <div className="border-t border-sidebar-border p-3">
         <div className="text-[11px] text-muted-foreground truncate mb-2 px-1">{user?.email}</div>
