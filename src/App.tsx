@@ -12,6 +12,8 @@ import AdminCreateAccountPage from "./pages/AdminCreateAccountPage";
 import AdminAccountBrandsPage from "./pages/AdminAccountBrandsPage";
 import InvitePage from "./pages/InvitePage";
 import LoginPage from "./pages/LoginPage";
+import ActivatePage from "./pages/ActivatePage";
+import AdminAccessKeysPage from "./pages/AdminAccessKeysPage";
 import ResetPasswordPage from "./pages/ResetPasswordPage";
 import PortalOverview from "./pages/portal/PortalOverview";
 import PortalEpisodes from "./pages/portal/PortalEpisodes";
