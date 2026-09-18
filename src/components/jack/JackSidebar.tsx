@@ -3,8 +3,8 @@ import { supabase } from "@/integrations/supabase/client";
 import {
   Plus, MessageSquare, Trash2,
   ChevronDown, ChevronRight,
-  LayoutDashboard, BarChart3, FileText, Wallet, Trophy, TrendingUp,
-  Inbox, Ear, PlugZap, Building2, Users,
+  LayoutDashboard, BarChart3, FileText,
+  PlugZap, Building2, Users, Mic, Film, Headphones,
 } from "lucide-react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
