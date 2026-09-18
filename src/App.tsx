@@ -18,6 +18,7 @@ import ChatHub from "./pages/ChatHub";
 import ConnectionsPage from "./pages/ConnectionsPage";
 import AdminBrandsPage from "./pages/AdminBrandsPage";
 import AdminAccountsPage from "./pages/AdminAccountsPage";
+import AdminCreateAccountPage from "./pages/AdminCreateAccountPage";
 import AdminAccountBrandsPage from "./pages/AdminAccountBrandsPage";
 import InvitePage from "./pages/InvitePage";
 import LoginPage from "./pages/LoginPage";
@@ -56,6 +57,7 @@ const AppRoutes = () => (
     <Route path="/connections" element={<P><ConnectionsPage /></P>} />
     <Route path="/admin/brands" element={<P><AdminBrandsPage /></P>} />
     <Route path="/admin/accounts" element={<P><AdminAccountsPage /></P>} />
+    <Route path="/admin/accounts/new" element={<P><AdminCreateAccountPage /></P>} />
     <Route path="/admin/accounts/:userId" element={<P><AdminAccountBrandsPage /></P>} />
     <Route path="/invite/:token" element={<InvitePage />} />
     <Route path="/settings" element={<Navigate to="/connections" replace />} />

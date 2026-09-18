@@ -108,13 +108,31 @@ export default function AdminAccountsPage() {
       })
       .select("token")
       .single();
-    setBusy(false);
     if (error) {
+      setBusy(false);
       toast.error("Impossible de créer l'invitation.");
       return;
     }
-    await navigator.clipboard.writeText(inviteLink(data!.token));
-    toast.success("Invitation créée — le lien est copié, envoyez-le à votre client.");
+
+    const { data: mail, error: mailError } = await supabase.functions.invoke("admin-accounts", {
+      body: {
+        action: "invite",
+        email,
+        role: inviteRole,
+        clientIds: inviteBrand ? [inviteBrand] : [],
+        redirectTo: `${window.location.origin}/reset-password`,
+      },
+    });
+    setBusy(false);
+
+    if (mailError || (mail as any)?.error) {
+      await navigator.clipboard.writeText(inviteLink(data!.token));
+      toast.warning("E-mail non envoyé — le lien d'invitation est copié, envoyez-le vous-même.");
+    } else if ((mail as any)?.existed) {
+      toast.success("Ce client avait déjà un compte : ses accès ont été mis à jour.");
+    } else {
+      toast.success("Invitation envoyée par e-mail.");
+    }
     setInviteOpen(false);
     setInviteEmail("");
     setInviteBrand("");
@@ -169,9 +187,16 @@ export default function AdminAccountsPage() {
               Invitez vos clients et gérez les marques auxquelles ils ont accès.
             </p>
           </div>
-          <Button onClick={() => setInviteOpen(true)} className="gap-2">
-            <UserPlus size={16} /> Inviter un client
-          </Button>
+          <div className="flex items-center gap-2">
+            <Button variant="outline" asChild className="gap-2">
+              <Link to="/admin/accounts/new">
+                <UserPlus size={16} /> Créer un compte
+              </Link>
+            </Button>
+            <Button onClick={() => setInviteOpen(true)} className="gap-2">
+              <Mail size={16} /> Inviter par e-mail
+            </Button>
+          </div>
         </header>
 
         <section className="space-y-3">
